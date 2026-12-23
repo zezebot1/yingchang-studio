@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Built output (regenerate with: npm run build)
+yingchang.html
+
+# Packaged release archives
+verified-v*-package.zip
+*.zip
+
+# Local runtime database & test temp directories
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.test-ying-*/
+
+# Environment / secrets
+.env
+.env.*
+
+# OS metadata
+.DS_Store
+Thumbs.db
