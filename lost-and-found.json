@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "title": "旅店失物柜",
+  "actor": "前台小禾",
+  "actorId": "clerk_xiaohe",
+  "setup": "你回到旅店，想找回一盒旧录音带。先告诉小禾，是谁把它落在了客房。",
+  "nodes": [
+    {
+      "id": "desk",
+      "name": "前台问询",
+      "line": "您好，我是小禾。您说的那盒录音带，是您自己落下的，还是替家人来取？",
+      "ending": false,
+      "pose": "桌前",
+      "branches": [
+        {
+          "id": "claim_self",
+          "name": "本人认领",
+          "example": "是我落下的，我自己来取。",
+          "keywords": "我落下的，我落的，我丢的，我忘的，我的，我自己，我本人，本人来，我是失主，我住的房间",
+          "line": "麻烦您出示一下证件。还有，您记得纸套里面画了什么吗？",
+          "emotion": "认真",
+          "actionId": "",
+          "to": "mark"
+        },
+        {
+          "id": "claim_family",
+          "name": "替母亲取",
+          "example": "妈妈落在这儿的，我替她拿。",
+          "keywords": "妈妈，我妈，母亲，替她，帮她，代领，家人，替人，帮人",
+          "line": "那我用登记时留的号码给阿姨打个电话，问问她怎么把带子交给您。",
+          "emotion": "亲切",
+          "actionId": "",
+          "to": "callback"
+        },
+        {
+          "id": "wait_at_desk",
+          "name": "暂不领取",
+          "example": "今天不取了，过几天来。",
+          "keywords": "保管，暂存，先留，先放，改天，回头再，不取了，下次再",
+          "line": "行，我把它收好。下次过来，报一下入住日期就方便查了。",
+          "emotion": "平和",
+          "actionId": "close_drawer",
+          "to": "kept"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "name": "辨认记号",
+      "line": "你的证件与入住记录相符。你想起母亲在纸套里画过两只蓝鲸，一大一小。",
+      "ending": false,
+      "pose": "桌前",
+      "branches": [
+        {
+          "id": "identify_whales",
+          "name": "说出记号",
+          "example": "两只蓝鲸，一大一小。",
+          "keywords": "两只蓝鲸，两条蓝鲸，两头蓝鲸，两只鲸，两条鲸，两头鲸，一大一小的鲸，一对蓝鲸，蓝鲸母子，蓝鲸一大一小",
+          "line": "对得上。小的那只还吐着泡泡呢。您想怎么取回这盒带子？",
+          "emotion": "微笑",
+          "actionId": "",
+          "to": "choose"
+        },
+        {
+          "id": "mark_uncertain",
+          "name": "记号不符",
+          "example": "好像是座灯塔，记不太清了。",
+          "keywords": "灯塔，记不，忘了，不清楚，想不起，不知道，不确定，猜不到，没有画，没画",
+          "line": "这点还没对上。别急，您回去找找旧照片，我先替失主收着。",
+          "emotion": "温和",
+          "actionId": "close_drawer",
+          "to": "kept"
+        }
+      ]
+    },
+    {
+      "id": "callback",
+      "name": "回拨确认",
+      "line": "你听见母亲说对了纸套上的记号。她同意你试听、领走或代寄，还需核对你的证件。",
+      "ending": false,
+      "pose": "桌前",
+      "branches": [
+        {
+          "id": "show_id",
+          "name": "出示证件",
+          "example": "证件在这儿，您核对吧。",
+          "keywords": "这是我的证件，这是证件，证件在这，给您看，给你看，给您这是，出示，带了证件，带了身份证，身份证在这，给您我的身份证，您核对，您过目",
+          "line": "姓名和阿姨说的一致。她还叮嘱我，别把纸套弄丢了。",
+          "emotion": "微笑",
+          "actionId": "",
+          "to": "choose"
+        },
+        {
+          "id": "id_missing",
+          "name": "稍后再来",
+          "example": "我没带证件，回去拿一趟。",
+          "keywords": "没带，忘带，忘了，没有证件，找不到，改天，明天，稍后，回头，先留，保管，暂存",
+          "line": "好，您拿上证件再来。我把纸套和带子放在一起。",
+          "emotion": "温和",
+          "actionId": "close_drawer",
+          "to": "kept"
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "name": "交还方式",
+      "line": "你已通过核验。可以戴耳机试听后带走，寄回失主确认的地址，或继续暂存。",
+      "ending": false,
+      "pose": "桌前",
+      "branches": [
+        {
+          "id": "listen_here",
+          "name": "当面试听",
+          "example": "能戴耳机听一小段吗？",
+          "keywords": "耳机，试听，听一，听听，听下，想听，放一，播放，当面听，现在听，按一下",
+          "line": "当然，您戴好耳机。我把音量调小了，您慢慢听。",
+          "emotion": "轻柔",
+          "actionId": "press_play",
+          "to": "heard"
+        },
+        {
+          "id": "send_home",
+          "name": "寄给失主",
+          "example": "按确认过的地址寄回去吧。",
+          "keywords": "寄回，寄给，邮寄，快递，寄走，寄到，寄出，帮我寄，麻烦寄，送回家，发回去",
+          "line": "好，就寄到失主本人确认的地址。我再给纸套垫层硬纸板。",
+          "emotion": "细心",
+          "actionId": "seal_tape",
+          "to": "mailed"
+        },
+        {
+          "id": "leave_here",
+          "name": "继续暂存",
+          "example": "再存一天，我们一起来取。",
+          "keywords": "再存，暂存，保管，先留，留着，先放，明天，改天，一起来，下次再，回头再",
+          "line": "那我先替您收好。下次你们一起来，我给你们找两副耳机。",
+          "emotion": "微笑",
+          "actionId": "close_drawer",
+          "to": "kept"
+        }
+      ]
+    },
+    {
+      "id": "heard",
+      "name": "再讲一遍",
+      "line": "你听见小时候的自己说“妈，再讲一遍”。你把录音带连同纸套一起放进口袋。",
+      "ending": true,
+      "pose": "桌前",
+      "branches": []
+    },
+    {
+      "id": "mailed",
+      "name": "寄回家中",
+      "line": "你看着小禾封好信封，核对了收件人。带子将寄回失主手中。",
+      "ending": true,
+      "pose": "桌前",
+      "branches": []
+    },
+    {
+      "id": "kept",
+      "name": "留待再会",
+      "line": "你记下前台电话。抽屉轻轻合上，录音带仍由旅店保管。",
+      "ending": true,
+      "pose": "桌前",
+      "branches": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "press_play",
+      "label": "按下播放键",
+      "from": "桌前",
+      "to": "桌前",
+      "shot": "play",
+      "ms": 1800
+    },
+    {
+      "id": "seal_tape",
+      "label": "装入信封",
+      "from": "桌前",
+      "to": "桌前",
+      "shot": "mail",
+      "ms": 2000
+    },
+    {
+      "id": "close_drawer",
+      "label": "合上抽屉",
+      "from": "桌前",
+      "to": "桌前",
+      "shot": "keep",
+      "ms": 1600
+    }
+  ]
+}

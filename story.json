@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "title": "第七秒",
+  "actor": "姐姐 · 林岚",
+  "actorId": "lin_lan",
+  "setup": "整理父亲的遗物时，姐姐两次按停录音机。两次，都在第七秒。",
+  "nodes": [
+    {
+      "id": "call",
+      "name": "空白磁带",
+      "line": "这盘带子是空的。爸什么也没留下。",
+      "pose": "桌前",
+      "ending": false,
+      "branches": [
+        {
+          "id": "care",
+          "name": "陪伴",
+          "example": "姐，我也怕听见爸的声音。",
+          "keywords": "我也怕，怕听，想他，想爸，想爸爸，我懂，陪你，陪我，别怕，难过，一个人听，抱抱，害怕，不敢，别哭",
+          "line": "我一个人只敢听到这儿。你能陪我听完吗？",
+          "emotion": "松动",
+          "actionId": "",
+          "to": "stay"
+        },
+        {
+          "id": "proof",
+          "name": "追问",
+          "example": "为什么两次都停在第七秒？",
+          "keywords": "七秒，7秒，两次，又停，暂停，为什么，干嘛，骗，撒谎，空的，真的，瞒我，真相",
+          "line": "第八秒开始，他一直在叫你的小名。一次也没叫我。",
+          "emotion": "委屈",
+          "actionId": "",
+          "to": "truth"
+        },
+        {
+          "id": "put_away",
+          "name": "搁置",
+          "example": "先收起来吧。",
+          "keywords": "收起来，封存，别放，别播，不要放，不要播，不想听，别听，改天，抽屉，不听，算了，放回",
+          "line": "好，我就把它放回老地方。",
+          "emotion": "克制",
+          "actionId": "close_drawer",
+          "to": "drawer"
+        },
+        {
+          "id": "rush",
+          "name": "催促",
+          "example": "现在就放给我听。",
+          "keywords": "播放，播一下，放给我，按下，快放，听听，开机，放一下，一起听，我想听，继续放，往下放，听完",
+          "line": "等一下。你知道爸在里面说了什么吗？",
+          "emotion": "防备",
+          "actionId": "",
+          "to": "truth"
+        }
+      ]
+    },
+    {
+      "id": "stay",
+      "name": "别挂电话",
+      "line": "她看了看播放键，等你一句准话。",
+      "pose": "桌前",
+      "ending": false,
+      "branches": [
+        {
+          "id": "yes",
+          "name": "一起听",
+          "example": "我不挂，你按播放吧。",
+          "keywords": "不挂，按播放，播放，继续，开始，按吧，放吧，一起，陪，听完，来吧，好啊，好的，我在，可以，播吧，放给我，听听，听吧，行啊",
+          "line": "那我数到三。你别挂。",
+          "emotion": "释然",
+          "actionId": "press_play",
+          "to": "listen"
+        },
+        {
+          "id": "post",
+          "name": "寄给我",
+          "example": "你寄给我，我先听。",
+          "keywords": "寄，快递，邮，送来，给我吧，我先听，发给我",
+          "line": "明天给你寄。听完了，给我打个电话。",
+          "emotion": "犹豫",
+          "actionId": "seal_tape",
+          "to": "post"
+        },
+        {
+          "id": "later",
+          "name": "改天再听",
+          "example": "今天先不听了。",
+          "keywords": "收起，搁置，别，不听，不要，不想，改天，放回，算了，等等，停，抽屉",
+          "line": "嗯。等你回来的时候，我们再听。",
+          "emotion": "克制",
+          "actionId": "close_drawer",
+          "to": "drawer"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "name": "没说完的话",
+      "line": "她的手停在录音机上。是陪她听完，还是把磁带带走？",
+      "pose": "桌前",
+      "ending": false,
+      "branches": [
+        {
+          "id": "soft",
+          "name": "安慰",
+          "example": "姐，我想和你一起听。",
+          "keywords": "姐，陪，一起，你也，别怕，心疼，爱你，我在，我懂，对不起，抱抱，别哭，你的名字",
+          "line": "嗯。这次就算他没叫我，我也听完。",
+          "emotion": "释然",
+          "actionId": "press_play",
+          "to": "listen"
+        },
+        {
+          "id": "alone",
+          "name": "独自听",
+          "example": "把带子寄给我。",
+          "keywords": "寄，快递，邮，送来，给我，自己听，单独，独自，一个人，拿走",
+          "line": "行。你听完要是愿意，就告诉我后面还有什么。",
+          "emotion": "失落",
+          "actionId": "seal_tape",
+          "to": "post"
+        },
+        {
+          "id": "later",
+          "name": "搁置",
+          "example": "那就先收起来。",
+          "keywords": "收起，停，搁置，别放，不听，不要，不想，改天，放回，算了，抽屉",
+          "line": "先放这儿吧。我也有点累了。",
+          "emotion": "疲惫",
+          "actionId": "close_drawer",
+          "to": "drawer"
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "name": "一起听",
+      "pose": "桌前",
+      "line": "第八秒，爸爸叫了你的小名。接着，他问：“你姐呢？叫她也来听。”",
+      "ending": true,
+      "branches": []
+    },
+    {
+      "id": "post",
+      "name": "寄出的秘密",
+      "pose": "桌前",
+      "line": "三天后，你收到一盘磁带。信封背面写着姐姐的电话号码。",
+      "ending": true,
+      "branches": []
+    },
+    {
+      "id": "drawer",
+      "name": "老地方",
+      "pose": "桌前",
+      "line": "抽屉合上。那天夜里，你们聊了两个小时，谁也没再提那盘磁带。",
+      "ending": true,
+      "branches": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "press_play",
+      "label": "按下播放键",
+      "from": "桌前",
+      "to": "桌前",
+      "shot": "play",
+      "ms": 1800
+    },
+    {
+      "id": "seal_tape",
+      "label": "装入信封",
+      "from": "桌前",
+      "to": "桌前",
+      "shot": "mail",
+      "ms": 2000
+    },
+    {
+      "id": "close_drawer",
+      "label": "合上抽屉",
+      "from": "桌前",
+      "to": "桌前",
+      "shot": "keep",
+      "ms": 1600
+    }
+  ]
+}

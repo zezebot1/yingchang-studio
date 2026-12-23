@@ -1,0 +1,468 @@
+.dirInfo,
+.groupHeading,
+.chapterJump,
+#scopeGoal button,
+#scopeGoal strong,
+.crossScene,
+.routeLinks > div,
+.routeLinks > div > div,
+.sceneJump {
+  display: flex;
+  align-items: center;
+}
+#outline {
+  --sw: clamp(213px, 15.7vw, 264px);
+}
+#outline .search {
+  margin-bottom: 9px;
+}
+.dirInfo {
+  justify-content: space-between;
+  height: 28px;
+  color: #818598;
+  font-size: 12px;
+  margin: 0 5px 3px 7px;
+}
+.dirInfo .toggleAll {
+  padding: 0 3px;
+  height: 24px;
+  font-size: 11px;
+  color: #767a8c;
+}
+.dirInfo .toggleAll:hover {
+  color: var(--violet);
+}
+.outlineGroup + .outlineGroup {
+  margin-top: 8px;
+}
+.groupHeading {
+  height: 31px;
+  padding-right: 4px;
+  gap: 1px;
+  color: #2f3246;
+}
+.groupHeading > .chapterFold {
+  height: 25px;
+  width: 21px;
+  flex: none;
+  padding: 0;
+  color: #787c90;
+}
+.groupHeading > svg {
+  margin: 0 4px;
+}
+.groupHeading > .chapterFold svg {
+  width: 14px;
+}
+.groupHeading .chapterJump {
+  padding: 0 4px 0 2px;
+  gap: 8px;
+  height: 28px;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  color: inherit;
+  font-size: 13px;
+}
+.chapterJump span,
+.laneTitle span {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f0f1f6;
+  color: #656b80;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.chapterJump b,
+.laneTitle b,
+.sceneJump span,
+#scopeGoal button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.chapterJump b,
+.laneTitle b {
+  font-weight: 600;
+}
+.chapterJump small {
+  margin-left: auto;
+  font-size: 11px;
+  color: #9296a5;
+  font-weight: 400;
+}
+.isHere .chapterJump span,
+.laneTitle.isHere span {
+  background: #eee8ff;
+  color: var(--violet);
+}
+.groupScenes {
+  position: relative;
+  margin-left: 10px;
+  padding-left: 7px;
+}
+.groupScenes:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  bottom: 6px;
+  width: 1px;
+  background: #e8e9f0;
+}
+#results .groupScenes .sceneItem {
+  gap: 8px;
+  padding: 0 9px;
+  height: 33px;
+  margin: 1px 0;
+  border-radius: 7px;
+}
+.groupScenes .sceneItem > span {
+  width: 18px;
+  flex: none;
+  font-size: 11px;
+}
+.groupScenes .sceneItem > b {
+  flex: 1;
+  font-size: 13px;
+}
+.groupScenes .sceneItem > svg {
+  margin-left: auto;
+  flex: none;
+  opacity: 0.84;
+}
+.groupScenes .emptyAct {
+  padding: 6px 10px;
+  color: var(--violet);
+  font-size: 12px;
+}
+#scopeGoal {
+  padding: 11px 15px 0;
+  flex: none;
+  background-color: #f6f7fa;
+  min-width: 0;
+}
+#scopeGoal button {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e6e6ef;
+  background: #ffffffdb;
+  border-radius: 9px;
+  padding: 10px 12px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+  color: #626678;
+  font-size: 12px;
+}
+#scopeGoal strong {
+  font-weight: 550;
+  color: #5e577b;
+  gap: 6px;
+  flex: none;
+}
+#scopeGoal button > svg {
+  margin-left: auto;
+  flex: none;
+  color: #888d9f;
+}
+#scopeGoal button:hover {
+  border-color: #d3c3ff;
+  color: #5c45ae;
+}
+#space .sceneCard.muted {
+  display: none;
+}
+#space button.edgeTag {
+  max-width: 106px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 8px;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+#space button.edgeTag.edgeDown {
+  max-width: 98px;
+}
+#space .laneTitle {
+  position: absolute;
+  width: 206px;
+  height: 34px;
+  padding: 2px 4px;
+  font-size: 16px;
+  color: #4d536a;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 600;
+}
+#space .laneTitle:hover {
+  background: #ffffffcc;
+  color: var(--violet);
+}
+#space .laneTitle span {
+  font-size: 14px;
+  padding: 3px 7px;
+  background: #e5e7ef;
+}
+#space .laneTitle.isHere span {
+  background: #e7dfff;
+  color: var(--violet);
+}
+#space .laneTitle.isHere {
+  color: #7047e9;
+}
+#space .laneTitle svg {
+  color: #82889a;
+  flex: none;
+}
+.crossScene {
+  position: absolute;
+  width: 206px;
+  justify-content: center;
+  gap: 6px;
+}
+.crossScene button,
+.routeLinks button {
+  height: 28px;
+  padding: 3px 8px;
+  gap: 5px;
+  font-size: 12px;
+  color: #555b73;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e2e4eb;
+  border-radius: 7px;
+}
+.crossScene button svg,
+.routeLinks button svg {
+  flex: none;
+}
+.crossScene button:hover,
+.routeLinks button:hover {
+  background: #f1edff;
+  color: var(--violet);
+  border-color: #cfbfff;
+}
+.sceneJump em {
+  font-style: normal;
+  color: #9597aa;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.routeLinks {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+.routeLinks > div {
+  gap: 10px;
+  align-items: flex-start;
+}
+.routeLinks > div > small {
+  font-size: 12px;
+  line-height: 27px;
+  color: #797e90;
+  flex: none;
+}
+.routeLinks > div > div {
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.impact {
+  font-size: 11px;
+  color: #85899a;
+  margin-left: 9px;
+}
+@media (max-height: 820px) {
+  #results .groupScenes .sceneItem {
+    height: 28px;
+  }
+  .outlineGroup + .outlineGroup {
+    margin-top: 4px;
+  }
+  .groupHeading {
+    height: 28px;
+  }
+}
+@media (max-width: 700px) {
+  #scopeGoal {
+    padding: 7px 9px 0;
+  }
+  #scopeGoal button {
+    gap: 6px;
+    padding: 9px 8px;
+  }
+  #space button.edgeTag {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+  #space:not(.rowLayout) .edgeTag:not(.edgeDown) {
+    font-size: 12px;
+    max-width: 48px;
+    white-space: normal;
+    padding: 3px 5px;
+  }
+  #space.rowLayout .port {
+    top: calc(50% - 5px);
+    bottom: auto;
+  }
+  #space.rowLayout .port.in {
+    left: -5px;
+  }
+  #space.rowLayout .port.out {
+    right: -5px;
+    left: auto;
+  }
+  #space .laneTitle {
+    font-size: 21px;
+  }
+  #space .laneTitle span {
+    font-size: 17px;
+  }
+}
+#gestureBox > summary span {
+  font-size: 11px;
+  color: #78699d;
+  padding-left: 6px;
+}
+#gestureBox > small {
+  display: block;
+  margin: 9px 0 6px;
+}
+.gestureChoices {
+  max-height: 164px;
+  overflow: auto;
+}
+#gestureBox .gestureChoices label {
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 8px;
+  border-bottom: 1px solid #eceef3;
+}
+#gestureBox .gestureChoices input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--violet);
+  flex: none;
+}
+.gestureChoices label small {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+.gestureChoices label span {
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+.newGesture {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.newGesture label {
+  min-width: 0;
+}
+#space.farView .cardTxt {
+  justify-content: center;
+  padding: 6px 12px;
+}
+#space.farView .cardTxt b {
+  font-size: 24px;
+}
+#space.farView .cardTxt .summary {
+  display: none;
+}
+#space.farView .num,
+#space.farView .role {
+  font-size: 18px;
+  height: 30px;
+}
+#space.farView .role svg {
+  display: none;
+}
+#space.farView .laneTitle {
+  font-size: 24px;
+  gap: 6px;
+}
+#space.farView .laneTitle span {
+  font-size: 19px;
+}
+#space.farView .laneTitle svg {
+  display: none;
+}
+#space.farView button.edgeTag {
+  font-size: 16px;
+  padding: 2px 6px;
+}
+#space.farView button.edgeTag svg {
+  flex: none;
+}
+#space.farView .crossScene button {
+  height: 33px;
+  font-size: 15px;
+}
+#space.farView .crossScene em {
+  font-size: 13px;
+}
+#space.farView #wires path:not([fill]) {
+  stroke-width: 2.8;
+}
+#space.farView .port {
+  width: 12px;
+  height: 12px;
+}
+#space.farView .sceneCard.chosenCard {
+  box-shadow:
+    0 0 0 4px #744cf4,
+    0 0 0 9px #835aff17;
+}
+@media (max-width: 700px) {
+  #space.farView:not(.rowLayout) button.edgeTag:not(.edgeDown) {
+    font-size: 12px;
+    padding: 2px;
+  }
+}
+#gestureBox small {
+  line-height: 1.6;
+}
+#gestureBox input,
+#gestureBox {
+  scroll-margin-bottom: 78px;
+}
+.ycBox:has(#gestureBox) {
+  scroll-padding-bottom: 68px;
+}
+@media (min-height: 821px) and (max-height: 970px) {
+  #results .groupScenes .sceneItem {
+    height: 31px;
+  }
+  .outlineGroup + .outlineGroup {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 790px) and (min-width: 1191px) {
+  #results .groupScenes .sceneItem {
+    height: 26px;
+    margin: 0;
+  }
+  .groupHeading {
+    height: 26px;
+  }
+  .outlineGroup + .outlineGroup {
+    margin-top: 2px;
+  }
+}
+#gestureBox .gestureChoices > label:hover {
+  background: #f7f6fa;
+}
+#gestureBox .gestureChoices > label:has(:checked) {
+  background: #f6f4ff;
+  color: #6047cf;
+}

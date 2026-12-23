@@ -1,0 +1,144 @@
+/* Keep the dialog appearance isolated from the creation, project and settings panels. */
+#dialog:has(> .importer){
+  color-scheme:light;width:min(942px,calc(100% - 32px));max-width:none;max-height:none;
+  padding:0;border:1px solid #e1e3ec;border-radius:16px;background:white;color:#20212d;
+  box-shadow:0 24px 100px #10162635,0 6px 24px #10162614;overflow:hidden;
+}
+#dialog:has(> .importer)::backdrop{background:#17172c50;backdrop-filter:blur(4px)}
+.importer{
+  --im-accent:#7048ed;--im-line:#e4e6ef;--im-muted:#696d82;--im-light:#f7f8fb;
+  display:flex;flex-direction:column;max-height:92vh;max-height:92dvh;font:14px/1.6 'Segoe UI','Microsoft Yahei UI','PingFang SC',sans-serif;
+}
+.importer *{min-width:0;box-sizing:border-box;overflow-wrap:anywhere;letter-spacing:normal}
+.importer [hidden]{display:none!important}
+#dialog .importer :is(h2,h3,h4,p){margin:0;color:inherit;line-height:1.55}
+#dialog .importer h2{font-size:19px;font-weight:650}
+#dialog .importer h3{font-size:15px;font-weight:650}
+#dialog .importer h4{font-size:13px;font-weight:600}
+#dialog .importer p{color:var(--im-muted);font-size:13px}
+#dialog .importer button{
+  display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;min-height:36px;gap:6px;
+  border:1px solid transparent;border-radius:7px;font-size:13px;line-height:1.5;font-weight:500;background:none;
+  color:#414458;cursor:pointer;white-space:normal;
+}
+#dialog .importer button:disabled{opacity:.55;cursor:wait}
+#dialog .importer button:not(:disabled):hover{background:#f1effc;color:#5932d2}
+#dialog .importer button:focus-visible,.importer summary:focus-visible{outline:2px solid var(--im-accent);outline-offset:1px}
+#dialog .importer .im-icon{padding:5px;width:35px;margin-left:auto;flex:none}
+#dialog .importer .im-textBtn{padding:4px 5px;min-height:28px;color:#6540d6;font-size:13px}
+#dialog .importer .im-plain{background:white;border-color:#d9dce6}
+#dialog .importer .im-go{background:var(--im-accent);color:white;border:1px solid #6a42e3;padding-inline:18px;box-shadow:0 1px 3px #49349d22}
+#dialog .importer .im-go:not(:disabled):hover{background:#5c39cd;color:white}
+.importer label{display:grid;font-size:13px;gap:6px;color:#404255;font-weight:500}
+#dialog .importer :is(input:not([type=file]),textarea,select){
+  width:100%;border:1px solid #dbdde8;border-radius:7px;background:white;color:#242633;
+  font-size:14px;font-weight:400;line-height:1.55;padding:8px 11px;box-shadow:0 1px 2px #19193405;
+}
+#dialog .importer :is(input,textarea,select):focus{outline:none;border-color:#977efe;box-shadow:0 0 0 3px #714aed13}
+.importer :is(input,textarea)::placeholder{color:#9397a9;font-size:13px}
+.importer textarea{display:block;resize:vertical}
+.importer .im-top,.importer .im-bottom{flex:none;padding:18px 26px}
+.importer .im-top{display:flex;gap:13px;align-items:center;border-bottom:1px solid var(--im-line)}
+.importer .im-logo{width:40px;height:40px;flex:none;border-radius:10px;background:#f0ecff;color:var(--im-accent);display:grid;place-content:center}
+#dialog .importer #imp-note{font-size:12px;margin-top:2px}
+.importer .im-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:21px 26px 24px}
+.importer .im-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:26px}
+.importer #imp-source{display:flex;flex-direction:column}
+.importer .im-between,.importer .im-quiet,.importer .im-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dialog .importer .im-drop{
+  margin:10px 0 17px;padding:13px;gap:13px;background:#fafaff;border:1px dashed #c5b9f6;font-size:13px;color:var(--im-muted);
+}
+.importer .im-drop svg,.importer .im-drop strong{color:#623cdd}
+.importer .im-drop strong{font-weight:600}
+.importer .im-drop small{display:block;margin-top:3px;color:#777b8e;font-size:12px}
+#dialog .importer.im-drag .im-drop{background:#ebe5ff;border-color:var(--im-accent);box-shadow:0 0 0 3px #714aed19}
+.importer #imp-size{font-weight:400;font-size:12px;color:#797d90}
+.importer #imp-size.im-overflow{color:#b33227}
+#dialog .importer #imp-text{margin:6px 0 14px;line-height:1.8;min-height:155px;height:clamp(170px,27vh,300px);flex:1;padding:12px 14px}
+.importer .im-meta,.importer .im-pair{display:grid;gap:10px;grid-template-columns:1.2fr 1fr 1fr}
+.importer .im-pair{grid-template-columns:1fr 1fr}
+.importer .im-options{border-left:1px solid var(--im-line);padding-left:24px;align-self:stretch}
+#dialog .importer .im-options h3{line-height:28px}
+.importer .im-switch{display:flex;gap:4px;border-radius:8px;background:#f1f2f7;padding:4px;margin:10px 0 15px}
+#dialog .importer .im-switch button{flex:1;padding:5px 4px;min-height:31px;border-radius:6px;color:#75788d}
+#dialog .importer .im-switch button[aria-pressed=true],#dialog .importer .im-switch button[aria-pressed=true]:hover{background:white;color:#603ad9;font-weight:600;box-shadow:0 1px 5px #23244314}
+#dialog .importer .im-options p{line-height:1.75}
+.importer .im-help{border-radius:8px;background:var(--im-light);margin:15px 0;padding:13px 15px}
+#dialog .importer .im-help p{margin:4px 0 9px;font-size:12px}
+.importer .im-code{font:13px/1.6 'Microsoft Yahei UI','PingFang SC',sans-serif;color:#494f69}
+.importer details{border:0;background:none;box-shadow:none;padding:0;margin:0}
+.importer summary{cursor:pointer;color:#4a4e64;font-weight:500;font-size:13px}
+.importer details.im-rules{margin-top:12px;border-top:1px solid var(--im-line);padding-top:10px}
+.importer .im-rules summary{color:#6241c8}
+#dialog .importer label.im-expand{
+  display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;padding:11px 12px;margin:0 0 14px;
+  background:var(--im-light);border:1px solid var(--im-line);border-radius:8px;cursor:pointer;font-weight:600;
+}
+#dialog .importer label.im-expand:has(input:checked){background:#f4f1ff;border-color:#a897ee;color:#5932d2}
+#dialog .importer #imp-expandRoutes{width:16px;height:16px;margin:2px 0 0;padding:0;accent-color:var(--im-accent);cursor:pointer}
+#dialog .importer #imp-expandRoutes:focus-visible{outline:2px solid var(--im-accent);outline-offset:2px}
+#dialog .importer .im-expand small{display:block;font-size:12px;font-weight:400;line-height:1.55;color:#61657a;margin-top:4px}
+.importer details.im-library{margin-top:14px;border-top:1px solid var(--im-line);padding-top:12px}
+.importer .im-library summary span{float:right;color:var(--im-muted);font-size:12px}
+.importer .im-library>div{margin-top:8px;max-height:135px;overflow:auto}
+.importer code{font-size:12px;font-family:Consolas,monospace;color:#625290}
+.importer #imp-ai,.importer #imp-direct{display:grid;gap:11px}
+#dialog .importer #imp-direct p{font-size:12px}
+.importer #imp-destination{background:#f4f1ff;color:#5b44aa;padding:9px 12px;border-radius:7px;font-size:12px}
+.importer .im-bottom{border-top:1px solid var(--im-line);padding-block:15px}
+#dialog .importer #imp-status{font-size:12px}
+.importer #imp-error{font-size:13px;max-height:14vh;overflow:auto;white-space:pre-line;padding:8px 10px;margin-bottom:10px;border-radius:6px;color:#ad312c;background:#fff3f2}
+.importer .im-controls>div{display:flex;gap:9px;flex-shrink:0}
+#dialog .importer .im-summary h3{font-size:17px}
+#dialog .importer .im-summary p{margin-top:5px}
+#dialog .importer .im-summary p:first-of-type{color:#6241c8}
+.importer .im-warnings{background:#fffaef;border-radius:8px;padding:10px 14px;margin:15px 0}
+.importer .im-warnings summary{color:#8d5a0a}
+.importer .im-warnings>div{max-height:112px;overflow:auto}
+#dialog .importer .im-warnings p{margin-top:4px;font-size:12px;color:#885a15}
+.importer .im-review{display:grid;grid-template-columns:minmax(160px,25%) minmax(0,1fr);border:1px solid var(--im-line);border-radius:10px;overflow:hidden;margin-top:17px}
+.importer #imp-list,.importer #imp-detail{height:clamp(280px,46vh,540px);overflow:auto;scrollbar-width:thin}
+.importer #imp-list{padding:9px;background:var(--im-light);border-right:1px solid var(--im-line)}
+.importer #imp-list .im-chapter{padding:12px 10px 6px;font-size:12px;color:#625680;font-weight:600;overflow-wrap:anywhere}
+#dialog .importer #imp-detail .im-context{font-size:12px;white-space:pre-line;color:#625680;margin:0 0 8px;overflow-wrap:anywhere}
+#dialog .importer #imp-list button{display:flex;justify-content:flex-start;text-align:left;width:100%;padding:9px 10px;margin-bottom:2px}
+#dialog .importer #imp-list [aria-current=true]{background:#ebe5ff;color:#603ad9;font-weight:600}
+.importer #imp-select{display:none}
+.importer #imp-detail{padding:18px}
+.importer #imp-detail h3 span{display:inline-block;font-size:12px;color:var(--im-accent);margin-right:13px}
+#dialog .importer #imp-detail .im-quote{margin:7px 0 15px;color:#42465d;white-space:pre-line}
+.importer .im-branch{padding:10px 0;border-top:1px solid var(--im-line)}
+.importer .im-branch>div{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:10px}
+#dialog .importer .im-branch .im-textBtn{text-align:left;max-width:55%;font-size:12px}
+#dialog .importer .im-branch p{display:grid;grid-template-columns:48px minmax(0,1fr);margin:4px 0;color:#383a4b;white-space:pre-line;overflow-wrap:anywhere}
+#dialog .importer .im-branch p span:first-child,#dialog .importer .im-branch .im-sub{color:#767b8c;font-size:12px}
+.importer details.im-reference{border-radius:6px;background:var(--im-light);padding:10px 13px}
+#dialog .importer .im-reference p{white-space:pre-wrap;margin-top:8px}
+@media(max-width:760px){
+  #dialog:has(> .importer){width:calc(100% - 18px);border-radius:12px}
+  .importer{max-height:96vh;max-height:96dvh}
+  .importer .im-top,.importer .im-scroll,.importer .im-bottom{padding:14px 16px}
+  .importer .im-split{display:flex;flex-direction:column;gap:14px}
+  .importer .im-options{display:contents}
+  .importer .im-options>h3{display:none}
+  .importer .im-options .im-switch{order:-1;margin:0}
+  .importer .im-review{display:block;padding:12px}
+  .importer #imp-list{display:none}
+  .importer #imp-select{display:block}
+  .importer #imp-detail{height:auto;overflow:visible;padding:15px 2px 0}
+  #dialog .importer :is(input:not([type=file]),textarea,select){font-size:16px}
+  #dialog .importer #imp-text{flex:auto;height:192px}
+  .importer .im-controls{flex-wrap:wrap}
+  .importer .im-controls>div{margin-left:auto}
+}
+@media(max-width:500px){
+  .importer .im-logo{display:none}
+  .importer .im-meta{grid-template-columns:1fr 1fr}
+  .importer .im-meta label:first-child{grid-column:1/-1}
+  .importer .im-top{padding:12px 15px}
+  #dialog .importer #imp-note{font-size:11px}
+  #dialog .importer .im-drop{flex-direction:column;padding:12px 6px;gap:5px}
+  #dialog .importer .im-drop small{font-size:11px}
+  .importer .im-bottom{padding:10px 14px}
+  #dialog .importer .im-controls button{min-height:39px;padding:7px 12px}
+}

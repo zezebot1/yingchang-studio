@@ -1,0 +1,653 @@
+/* The motion library can be mounted independently of an open scene. */
+.wf .motionDesk {
+  container: motionDesk / inline-size;
+  color: #f0f2f3;
+  background: #111315;
+}
+.wf .mvl {
+  --move-border: #ffffff16;
+  --move-quiet: #9da4ac;
+  height: 100%;
+  min-height: 600px;
+  max-width: 1690px;
+  margin: auto;
+  padding: clamp(24px, 3.2cqw, 54px) clamp(26px, 3.8cqw, 68px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2cqw, 34px);
+}
+.wf
+  .mvl
+  :is(.mvlHeading, .mvlToolbar, .mvlInfo, .mvlFilters, .mvlTools, .mvlTransport, .mvlCardText, .mvlEdit) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wf .mvl button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: auto;
+}
+.wf .mvl button[disabled] {
+  cursor: default;
+}
+.wf .mvl button:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: -3px;
+}
+.wf .mvl .mvlHeading,
+.wf .mvl .mvlToolbar,
+.wf .mvl .mvlTools {
+  justify-content: space-between;
+}
+.wf .mvlHeading h1 {
+  font-size: 26px;
+  font-weight: 630;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+.wf .mvlHeading p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 6px;
+  color: var(--move-quiet);
+}
+.wf .mvlHeading .wprimary {
+  flex: none;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 11px 19px;
+  font-weight: 600;
+  color: #0b211f;
+  background: var(--ac);
+  border-radius: 11px;
+}
+.wf .mvlHeading .wprimary:hover:not(:disabled) {
+  background: #a2f3df;
+  color: #0b211f;
+}
+.mvlLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(338px, 1fr);
+  gap: clamp(22px, 3cqw, 54px);
+  min-height: 0;
+  flex: 1;
+}
+.mvlBrowse {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 20px;
+}
+.wf .mvl .mvlFilters {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wf .mvlFilters button {
+  color: #a5aab1;
+  font-size: 14px;
+  gap: 7px;
+  line-height: 20px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  border-radius: 18px;
+}
+.wf .mvlFilters button span {
+  font-variant-numeric: tabular-nums;
+  color: #898f98;
+  font-size: 12px;
+}
+.wf .mvlFilters button[aria-pressed='true'] {
+  color: #f4f6f9;
+  background: #292c30;
+  font-weight: 550;
+}
+.wf .mvlFilters button[aria-pressed='true'] span {
+  color: #c8ced5;
+}
+.wf .mvlSearch {
+  display: flex;
+  flex: 0 1 195px;
+  align-items: center;
+  min-width: 110px;
+  gap: 8px;
+  background: #1b1e21;
+  border: 1px solid var(--move-border);
+  border-radius: 10px;
+  padding: 0 12px;
+  color: #9ba3aa;
+}
+.wf .mvlSearch svg {
+  flex: none;
+}
+.wf .mvlSearch input[type='search'] {
+  padding: 8px 0;
+  border: 0;
+  min-width: 0;
+  line-height: 20px;
+  border-radius: 0;
+  background: none;
+  height: 36px;
+}
+.wf .mvlSearch:focus-within {
+  border-color: #87f3dd77;
+}
+.mvlGrid {
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 15px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1px 3px 14px 1px;
+}
+.wf .mvlGrid .mvlCard {
+  display: block;
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: #e6e9ec;
+}
+.wf .mvlGrid .mvlCard:hover:not(:disabled) {
+  background: none;
+}
+.wf .mvlGrid .mvlCard:focus-visible {
+  outline: none;
+}
+.wf .mvlThumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  overflow: hidden;
+  aspect-ratio: 1.2;
+  background: #222c31 radial-gradient(ellipse at 55% 40%, #455e695e, transparent);
+  border: 1px solid var(--move-border);
+}
+.wf .mvlThumb img {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+  transition: transform 200ms ease-out;
+}
+.wf .mvlCard:hover img {
+  transform: scale(1.035);
+}
+.wf .mvlCard[aria-pressed='true'] .mvlThumb,
+.wf .mvlCard:focus-visible .mvlThumb {
+  box-shadow: 0 0 0 1px var(--ac);
+  border-color: var(--ac);
+}
+.wf .mvlCard[aria-pressed='true'] .mvlCardText strong {
+  color: var(--ac);
+}
+.wf .mvlThumb small,
+.wf .mvlThumb i {
+  position: absolute;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #0a0d12b0;
+  color: #f2f4f6;
+}
+.wf .mvlThumb small {
+  right: 9px;
+  font-size: 11px;
+  line-height: 20px;
+  padding: 0 7px;
+  font-variant-numeric: tabular-nums;
+}
+.wf .mvlThumb i {
+  width: 28px;
+  height: 28px;
+  left: 9px;
+  border-radius: 50%;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.wf .mvlCard:hover .mvlThumb i,
+.wf .mvlPlaying .mvlThumb i {
+  background: var(--ac);
+  color: #0a2421;
+}
+.wf .mvlCard .mvlCardText {
+  gap: 5px;
+  padding: 10px 2px 0;
+}
+.wf .mvlCardText strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf .mvlCardText small {
+  flex: none;
+  margin-left: auto;
+}
+.wf .mvlCardText small.mvlCoCreate {
+  color: #9be9d4;
+  background: #1f3934;
+  border: 1px solid #356358;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.wf .mvlStage.is3dgs .mvlHint {
+  top: 58px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  border: 1px solid #ffffff1a;
+}
+.mvlCurve {
+  width: 80%;
+  height: auto;
+}
+.wf .mvlGrid .mvlDrop {
+  align-self: start;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 4px;
+  aspect-ratio: 1.2;
+  font-size: 13px;
+  color: #c1c8cd;
+  background: #1b1e20;
+  border: 1px dashed #3f464e;
+  border-radius: 13px;
+  padding: 8px;
+  transition: border-color 0.15s;
+}
+.wf .mvlDrop:hover:not(:disabled) {
+  border-color: #79d9c7;
+}
+.wf .mvlDrop i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  background: #292e32;
+  color: #d8e0e5;
+  margin-bottom: 7px;
+}
+.wf .mvlDrop small {
+  font-size: 12px;
+}
+.wf .mvlNone {
+  display: grid;
+  place-items: center;
+  grid-column: 1/-1;
+  padding: 20% 20px;
+  color: var(--move-quiet);
+  gap: 12px;
+  word-break: break-word;
+}
+.wf .mvlNone button {
+  color: var(--ac);
+}
+.mvlPlayer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: 840px;
+  border-radius: 17px;
+  background: #1b1e21;
+  border: 1px solid var(--move-border);
+  overflow: hidden;
+}
+.mvlStage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 52% 35%, #232a32 0%, #151a1f 55%, #0e1114 100%);
+}
+.mvlViewport {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  cursor: grab;
+  background: transparent;
+}
+.mvlViewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent;
+  outline: none;
+  cursor: inherit;
+}
+.mvlViewport:active {
+  cursor: grabbing;
+}
+.wf .mvl .mvlTools {
+  z-index: 2;
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  pointer-events: none;
+}
+.wf .mvlTools label,
+.wf .mvlTools button {
+  display: flex;
+  align-items: center;
+  color: #f6f8fa;
+  max-width: 80%;
+  position: relative;
+  border-radius: 9px;
+  background: #0f111670;
+  border: 1px solid #ffffff16;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+  height: 35px;
+}
+.wf .mvlTools label svg {
+  position: absolute;
+  pointer-events: none;
+}
+.wf .mvlTools label svg:first-child {
+  left: 10px;
+}
+.wf .mvlTools label svg:last-child {
+  right: 9px;
+}
+.wf .mvlTools label select {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding: 0 30px 0 32px;
+  line-height: 33px;
+  background: none;
+  margin: 0;
+  height: 100%;
+  text-overflow: ellipsis;
+  border-color: transparent;
+  max-width: 100%;
+  width: auto;
+}
+.wf .mvlTools label select::picker-icon {
+  display: none;
+}
+.wf .mvlTools label select::-ms-expand {
+  display: none;
+}
+.wf .mvlTools label option {
+  background: #222529;
+}
+.wf .mvlTools button {
+  padding: 0;
+  width: 35px;
+  flex: none;
+}
+.wf .mvlTools button:hover:not(:disabled) {
+  background: #070a0fbf;
+}
+.wf .mvlStage .mvlHint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #f5f6f7;
+  background: #111418cc;
+  pointer-events: none;
+  max-width: 90%;
+  width: max-content;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.wf .mvl .mvlTransport {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  gap: 10px;
+  background: linear-gradient(transparent, #0c1013a6);
+  padding: 32px 14px 12px;
+  pointer-events: none;
+  user-select: none;
+}
+.wf .mvlTransport button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  color: #e7edef;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex: none;
+}
+.wf .mvlTransport button[aria-pressed='true'] {
+  color: var(--ac);
+  background: #0e1416a6;
+}
+.wf .mvlTransport button[data-mv='play'] svg {
+  fill: currentColor;
+}
+.wf .mvlTransport button:hover:not(:disabled) {
+  background: #ffffff24;
+}
+.mvlTrack {
+  height: 3px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #ffffff40;
+}
+.mvlTrack i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ac);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.wf .mvlTime {
+  font-size: 12px;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.wf .mvlCaption {
+  padding: 18px 20px 20px;
+}
+.wf .mvl .mvlInfo {
+  gap: 5px;
+}
+.wf .mvlInfo div {
+  min-width: 0;
+  flex: 1;
+}
+.wf .mvlInfo h2 {
+  font-size: 18px;
+  font-weight: 580;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf .mvlInfo small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 3px;
+}
+.wf .mvlInfo small i {
+  border-radius: 50%;
+  width: 3px;
+  height: 3px;
+  background: #666d73;
+}
+.wf .mvlInfo button {
+  display: grid;
+  place-items: center;
+  color: #aeb4bb;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+.wf .mvl .mvlApply {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 11px;
+  margin-top: 17px;
+  background: #303638;
+  border: 1px solid #ffffff12;
+}
+.wf .mvl .mvlApply:hover:not(:disabled) {
+  background: #414b4b;
+}
+.wf .mvlCaption label {
+  display: grid;
+  gap: 5px;
+}
+.wf .mvl .mvlEdit {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+@container motionDesk (max-width:1100px) {
+  .wf .mvl {
+    padding: 24px;
+  }
+  .mvlLayout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr);
+    gap: 22px;
+  }
+  .mvlGrid {
+    gap: 16px 11px;
+  }
+  .wf .mvlFilters button {
+    font-size: 13px;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+  .wf .mvl .mvlFilters {
+    gap: 2px;
+  }
+  .wf .mvlSearch {
+    flex-basis: 155px;
+  }
+  .wf .mvlDrop small {
+    font-size: 11px;
+  }
+}
+@container motionDesk (max-width:900px) {
+  .mvlGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container motionDesk (max-width:760px) {
+  .wf .mvl {
+    height: auto;
+    min-height: 0;
+    padding: 18px 16px 34px;
+    gap: 17px;
+  }
+  .mvlLayout {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 18px;
+  }
+  .mvlGrid {
+    overflow: visible;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px 10px;
+  }
+  .mvlBrowse {
+    gap: 14px;
+  }
+  .wf .mvlHeading h1 {
+    font-size: 21px;
+  }
+  .wf .mvlHeading p {
+    font-size: 12px;
+    max-width: 310px;
+  }
+  .wf .mvlHeading .wprimary {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .mvlPlayer {
+    flex: none;
+  }
+  .mvlStage {
+    min-height: clamp(235px, 41vh, 420px);
+  }
+  .wf .mvlCaption {
+    padding: 12px 14px;
+  }
+  .wf .mvlCaption:has(.mvlInfo) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .wf .mvlCaption .mvlInfo {
+    flex: 1;
+    min-width: 0;
+  }
+  .wf .mvl .mvlApply {
+    margin: 0;
+    padding: 9px 10px;
+    width: auto;
+    font-size: 12px;
+  }
+  .wf .mvlInfo h2 {
+    font-size: 15px;
+  }
+  .wf .mvlInfo small {
+    font-size: 11px;
+    gap: 6px;
+  }
+}
+@container motionDesk (max-width:550px) {
+  .wf .mvl .mvlHeading {
+    align-items: start;
+  }
+  .wf .mvlHeading .wprimary {
+    padding: 8px 10px;
+  }
+  .wf .mvl .mvlToolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .wf .mvlSearch {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  .wf .mvlFilters button {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .mvlGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wf .mvlCaption:has(.mvlInfo button) {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .wf .mvlCaption:has(.mvlInfo button) .mvlApply {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf .mvlThumb img {
+    transition: none;
+  }
+}

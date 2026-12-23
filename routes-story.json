@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "title": "第七秒 · 多线版",
+  "actor": "姐姐 · 林岚",
+  "actorId": "lin_lan",
+  "setup": "当年，姐姐林岚坐长途车去外地学摄影。她在检票口没等到父亲，只听年幼的你捎了句话。明早，她又要坐那趟车，去开自己的照相馆。雨夜里，林岚从父亲留下的纸箱里翻出一盘磁带，给你打来视频电话。",
+  "chapters": [
+    { "id": "rain", "title": "第七秒", "goal": "陪林岚认一件旧物，听她说今晚愿意谈到哪儿。" },
+    { "id": "station_day", "title": "检票口", "goal": "把当年亲眼看到、亲耳听到的事说清，给彼此留点余地。" },
+    { "id": "departure", "title": "明早见", "goal": "问清林岚想要怎样的送行，把两个人答应的事落到实处。" }
+  ],
+  "variables": [{ "id": "trust", "name": "信任", "initial": 3 }],
+  "nodes": [
+    {
+      "id": "call",
+      "chapterId": "rain",
+      "name": "那句老话",
+      "line": "豆子，听见没？第七秒，爸说「我不送她」。跟你当年学给我的一模一样。哎，磁带盒里怎么还夹了张照片？",
+      "pose": "桌前",
+      "mode": "free",
+      "pulse": "trust",
+      "goal": "你是林岚。想知道当年那句话的来龙去脉，又怕自己小题大做。允许豆子问起当年的车站、提出自己的办法。对方耐心听你说就更信任，讥笑你记仇就更戒备。等对方明确想看照片或想接着听再行动。",
+      "facts": "豆子是你从小带大的家里老幺。你第一次出远门学摄影时，豆子捎来父亲说不送你的口信。你在检票口没有见到父亲。父亲已经去世。刚才听到第七秒就按了暂停，盒里有张折过的照片，还没看清。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "photo", "name": "看夹层里的照片", "example": "姐，把照片拿近点，我帮你认。",
+          "keywords": "照片，相片，夹层，拿近，帮你认，看看那张",
+          "line": "怪不得盒盖一直扣不上。你看，这儿有个小小的我。", "emotion": "好奇",
+          "actionId": "", "to": "station"
+        },
+        {
+          "id": "tape", "name": "接着听磁带", "example": "先别翻了，接着放，看爸后面还说了什么。",
+          "keywords": "接着放，按播放，接着听，继续放，继续听，往后听，后面还说，磁带，录音",
+          "line": "你把耳朵凑近点。咱爸一说正经事，声音就小。", "emotion": "屏息",
+          "actionId": "press_play", "to": "eighth"
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "chapterId": "rain",
+      "route": "照片线",
+      "name": "车站合影",
+      "line": "年轻的林岚背着相机，和同学挤在车站门口。照片右边折到背后，只露出半只黑雨靴，鞋帮上有块月牙形的白补丁。",
+      "pose": "桌前",
+      "mode": "guided",
+      "goal": "跟豆子一起辨认照片边上的雨靴。记得父亲给家里的雨靴打过许多补丁，先别认定是谁。",
+      "facts": "这是离家学摄影那天的合影，同学后来寄给你的。照片有一道硬折痕。你没有看见折进去的部分。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "slow", "name": "护住折痕", "example": "先别掰，纸要裂了。你看鞋上那个月牙。",
+          "keywords": "别掰，别撕，纸要裂，慢点，补丁，月牙",
+          "line": "爸拿旧游泳帽剪的。你那双补了两个月牙，回来还嫌不对称。", "emotion": "莞尔",
+          "actionId": "", "effect": { "key": "trust", "delta": 2 }, "to": "label"
+        },
+        {
+          "id": "insist", "name": "急着认人", "example": "这肯定是爸的鞋，赶紧掰开啊。",
+          "keywords": "肯定是爸，爸的鞋，快掰，赶紧掰，赶快打开，快点",
+          "line": "你这脾气倒一点没变。全楼的雨鞋，爸少说也补过一半。", "emotion": "不悦",
+          "actionId": "", "effect": { "key": "trust", "delta": -1 }, "to": "label"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "chapterId": "rain",
+      "route": "照片线",
+      "name": "一指宽",
+      "line": "照片背后，一小片发黄的胶布把折边粘得严严实实。盒子刚好比原来的照片窄一指。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "rest", "name": "等胶布松开", "example": "先搁桌上吧，看看胶布会不会自己翘起来。",
+          "keywords": "搁桌上，放一放，先放着，胶布，翘起来，等一等，放桌上",
+          "line": "我用书压着，免得它再卷起来。豆子，咱俩说会儿话吧。", "emotion": "轻声",
+          "actionId": "", "to": "rules"
+        }
+      ]
+    },
+    {
+      "id": "eighth",
+      "chapterId": "rain",
+      "route": "录音线",
+      "name": "小孩的声音",
+      "line": "第八秒，一个孩子问：「那要是姐在车上喊你呢？」接着，笃、笃。林岚按了暂停。她用指节在桌沿也敲了两下。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "answer", "name": "敲两下回应", "example": "笃，笃。姐，我还记得咱俩的暗号。",
+          "keywords": "笃，暗号，敲两下，回应，记得，我在呢",
+          "line": "小时候你一做噩梦就敲墙。我得敲回去，你才肯接着睡。", "emotion": "温柔",
+          "actionId": "", "effect": { "key": "trust", "delta": 2 }, "to": "listen_rain"
+        },
+        {
+          "id": "brush", "name": "只听大人说话", "example": "小孩瞎敲的，别管了。爸怎么答的？",
+          "keywords": "瞎敲，小孩，别管，跳过，爸怎么答，爸怎么说",
+          "line": "那小孩是你。隔着一堵墙，多少回把我从被窝里敲起来。", "emotion": "失落",
+          "actionId": "", "effect": { "key": "trust", "delta": -1 }, "to": "listen_rain"
+        }
+      ]
+    },
+    {
+      "id": "listen_rain",
+      "chapterId": "rain",
+      "route": "录音线",
+      "name": "隔墙有耳",
+      "line": "雨点打在窗沿上。林岚说：「搬出来以后，我租过一间隔音特别好的房子。住进去头一晚，翻来覆去睡不着。」",
+      "pose": "桌前",
+      "mode": "free",
+      "pulse": "trust",
+      "goal": "可以和豆子回忆小时候隔墙敲两下的暗号。对方愿意互相照应时更信任，催你别矫情时更冷淡。先谈当时的感受。",
+      "facts": "你和豆子小时候隔墙睡。敲两下，等对方敲回来，就知道有人在。老磁带停在豆子问父亲问题之后，那两声敲击也录进去了。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "awake", "name": "留着电话", "example": "今晚我不挂，你想敲就敲。",
+          "keywords": "不挂，电话开着，想敲就敲，我陪着，陪你，睡不着",
+          "line": "那你可别嫌我吵。今天有件事，我想当面问问你。", "emotion": "放松",
+          "actionId": "", "to": "rules"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "chapterId": "rain",
+      "name": "捎话的人",
+      "line": "林岚把明天的车票压在录音机旁边。「豆子，那年你跑来跟我说，爸不送我。你就记得这一句？」",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "recall", "name": "回到那天", "example": "那天早上，我是在你房门口说的。咱们从那儿想。",
+          "keywords": "那天，当年，门口，从头想，记得，想想，回忆",
+          "line": "我正在系鞋带。听你说完，我把两个鞋带头系成了死结。", "emotion": "怅然",
+          "actionId": "", "to": "night_call"
+        },
+        {
+          "id": "tomorrow_only", "name": "只谈明天", "example": "我怕再捎错话。姐，咱们只谈明天吧。",
+          "keywords": "只谈明天，明天吧，不提了，先不追，不翻旧账，怕再捎错",
+          "line": "也行。总算有人记得，我明天还有一趟车要赶。", "emotion": "释然",
+          "actionId": "", "to": "tomorrow"
+        }
+      ]
+    },
+    {
+      "id": "night_call",
+      "chapterId": "station_day",
+      "name": "还差一句",
+      "line": "「我当时还让你带了句话回去。你那会儿才刚换门牙，答应得特别痛快。」林岚等着你接话。",
+      "pose": "桌前",
+      "mode": "free",
+      "pulse": "trust",
+      "goal": "你想知道当年请豆子捎的口信有没有传到。对方坦白记不准、愿意陪你核对就更信任，硬要你认错就更防备。可以讨论查证的办法，等对方明确同意再动手。",
+      "facts": "出发前你在房门口听豆子说父亲不送你，你也托豆子回了一句话。你记得自己嘴硬。只谈这段共同记忆和已经确认的线索，不推定父亲后来去了哪里。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "unfold", "name": "揭开折边", "example": "胶布松了吗？我想跟你一起看折进去的那一截。",
+          "keywords": "胶布松，折进去，折边，折痕，揭开，掀开，看照片，雨靴",
+          "line": "你眼睛尖，替我盯着，别把人脸撕坏了……好了。", "emotion": "忐忑",
+          "actionId": "", "requires": "label", "gate": { "key": "trust", "min": 5 }, "to": "fold"
+        },
+        {
+          "id": "wait_answer", "name": "听完那个问题", "example": "那两下敲完，爸该回答小时候的我了。",
+          "keywords": "两下敲完，爸该回答，听回答，往下放，接着听，按播放，继续录音",
+          "line": "我倒想听听，他怎么跟一个掉了门牙的小孩交代。", "emotion": "屏息",
+          "actionId": "press_play", "requires": "listen_rain", "to": "listen"
+        },
+        {
+          "id": "my_words", "name": "说出自己的记忆", "example": "你让我回他一句「谁稀罕」。我没敢照说。",
+          "keywords": "谁稀罕，不稀罕，没敢，没传，捎话，我记得，照说",
+          "line": "对，就是这三个字。那你怎么改的？", "emotion": "意外",
+          "actionId": "", "to": "stay"
+        }
+      ]
+    },
+    {
+      "id": "fold",
+      "chapterId": "station_day",
+      "route": "折痕线",
+      "name": "马路对面",
+      "line": "被折进去的那一指宽里，父亲站在马路对面的修鞋棚底下。一只雨靴踩在水里，另一只还搁在台阶上。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "notice", "name": "替她看清", "example": "姐，你看他手里拿着什么？",
+          "keywords": "手里，拿着，放大，看清，镜头",
+          "line": "是他那台海鸥。我以前管他借，他连背带都不让碰。", "emotion": "惊讶",
+          "actionId": "", "effect": { "key": "trust", "delta": 1 }, "to": "empty_seat"
+        },
+        {
+          "id": "settle", "name": "急着替父亲解释", "example": "你看，爸去了。你这些年都误会他了。",
+          "keywords": "误会，爸去了，爸来了，怪错，错怪",
+          "line": "他是去了。可他手里举着相机，我连他的脸都没看见。", "emotion": "委屈",
+          "actionId": "", "effect": { "key": "trust", "delta": -1 }, "to": "empty_seat"
+        }
+      ]
+    },
+    {
+      "id": "empty_seat",
+      "chapterId": "station_day",
+      "route": "折痕线",
+      "name": "两架相机",
+      "line": "林岚把照片横过来。她和父亲，一人一台相机。一个在笑，一个把脸藏在取景器后面。",
+      "pose": "桌前",
+      "mode": "guided",
+      "goal": "让豆子听懂你既高兴又难过的原因。你可以谈父亲教你拍照的细节，愿意有人陪你慢慢看。",
+      "facts": "你刚得知父亲当年在车站对面的修鞋棚下举着相机。你没有看见他拍出的照片，也不知道他当时怎么想。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "sit", "name": "陪她看一会儿", "example": "先别把照片折回去。咱俩再看一会儿。",
+          "keywords": "别折，别把照片，别收，再看，看一会，陪你看",
+          "line": "就这么摊开吧。我想看看，他要是往前再迈一步，能不能赶上。", "emotion": "鼻酸",
+          "actionId": "", "to": "after_click"
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "chapterId": "station_day",
+      "route": "回声线",
+      "name": "等他开口",
+      "line": "磁带里，父亲终于答了。「她一喊我，我准得把她的箱子往家拎。她好容易才考上的。」",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "child", "name": "听听孩子的办法", "example": "嘘，我小时候肯定还要接一句。",
+          "keywords": "嘘，小时候，接一句，别停，听完，往后，孩子",
+          "line": "你从小就爱给大人出主意。还真有一句。", "emotion": "带泪笑",
+          "actionId": "", "to": "truth"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "chapterId": "station_day",
+      "route": "回声线",
+      "name": "玻璃也行",
+      "line": "童声说：「车有玻璃，你敲两下，姐就知道你在。」安静了片刻，父亲在录音机外壳上敲了两下。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "heard", "name": "替当年的姐姐应声", "example": "姐，这回你想回他两下吗？",
+          "keywords": "回他，敲回，两下，应一声，听见了吗",
+          "line": "我怕敲轻了他听不见。你帮我一块儿敲。", "emotion": "哽咽",
+          "actionId": "", "effect": { "key": "trust", "delta": 1 }, "to": "after_click"
+        }
+      ]
+    },
+    {
+      "id": "stay",
+      "chapterId": "station_day",
+      "route": "捎话线",
+      "name": "小翻译",
+      "line": "你记起来了。厨房里，父亲正把煮鸡蛋往林岚的饭盒里塞。你站在门口，一只袜子穿反了。",
+      "pose": "桌前",
+      "mode": "free",
+      "pulse": "trust",
+      "goal": "听豆子说当年怎样改了那句气话。可以问那时为什么不敢照说。对方肯说实话就更信任，继续怪你让孩子为难就有点难过。",
+      "facts": "你当年气头上托豆子回一句「谁稀罕」，豆子刚承认没有照原话说。爸爸给你煮了鸡蛋。不要替豆子回答。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "eggs", "name": "承认岔开话题", "example": "我说姐想多带个鸡蛋，车上饿。",
+          "keywords": "鸡蛋，多带，路上饿，车上饿，煮蛋",
+          "line": "怪不得。等我打开饭盒，里面一排六个，挤得连块咸菜都塞不下。", "emotion": "失笑",
+          "actionId": "", "effect": { "key": "trust", "delta": 1 }, "to": "after_click"
+        },
+        {
+          "id": "silence", "name": "承认什么也没说", "example": "我什么都没说。我怕你们吵起来。",
+          "keywords": "什么都没说，没开口，没说话，怕你们，吵起来，沉默",
+          "line": "那时候就该我自己去说。还得让一个穿反袜子的小孩，替我在厨房门口发愁。", "emotion": "歉疚",
+          "actionId": "", "to": "after_click"
+        }
+      ]
+    },
+    {
+      "id": "after_click",
+      "chapterId": "station_day",
+      "name": "往回跑",
+      "line": "「有件事，我也一直没跟你说。检完票，我又跑回门口看了一眼。我想，万一你俩来晚了呢？」",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "ask", "name": "这回直接问", "example": "姐，这回我亲自问你。你想让我去送吗？",
+          "keywords": "亲自问，直接问，这回，想让我，送你，去送，明天",
+          "line": "你等会儿，让我先把那句顺嘴的「不用」咽下去。", "emotion": "坦然",
+          "actionId": "", "to": "tomorrow"
+        },
+        {
+          "id": "signal", "name": "把暗号留到明早", "example": "明早我在车窗外敲两下。今晚就睡吧。",
+          "keywords": "敲两下，车窗外，暗号，睡吧，晚安，早点睡",
+          "line": "好。那我把带子收起来。你敲响点啊，早班车上我容易睡着。", "emotion": "安心",
+          "actionId": "close_drawer", "requires": "listen_rain", "gate": { "key": "trust", "min": 5 }, "to": "drawer"
+        }
+      ]
+    },
+    {
+      "id": "drawer",
+      "chapterId": "station_day",
+      "name": "笃，笃",
+      "line": "第二天，你刚把手抬到车窗前，里面先响了两下。林岚趴在玻璃上笑。你敲回去，等车拐过街角，又收到两条消息。每条，只有一个句号。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": true,
+      "branches": []
+    },
+    {
+      "id": "tomorrow",
+      "chapterId": "departure",
+      "name": "明早几点",
+      "line": "林岚把车票朝摄像头转过来。「七点十分发车。你要来就得起个大早。你要不来……也得跟我说一声。」",
+      "pose": "桌前",
+      "mode": "free",
+      "pulse": "trust",
+      "goal": "试着直接向豆子提出需要。可以商量碰头地点、行李和不见面的办法。对方给具体承诺、尊重你的选择就更信任，替你做主就退一步。没约定前不预演送行。",
+      "facts": "明早七点十分，你要去外地开自己的照相馆。当年第一次坐这趟车时你在检票口没有见到父亲。桌上有旧磁带和车票。只引用这次通话中双方已经确认的往事。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "portrait", "name": "约好互拍", "example": "姐，咱俩也带上两台相机，隔着车窗互拍吧。",
+          "keywords": "互拍，互相拍，两台相机，合照，合影，摄影，拍一张",
+          "line": "好啊。你站外头，我坐车里。咱俩谁也不许把脸全挡住。", "emotion": "雀跃",
+          "actionId": "", "requires": "empty_seat", "gate": { "key": "trust", "min": 6 }, "to": "countdown"
+        },
+        {
+          "id": "walk", "name": "陪她走一段", "example": "我来接你，帮你拎箱子。送到哪儿你说。",
+          "keywords": "我来接，去接，拎箱，陪你走，送到哪，送你去，送站",
+          "line": "先说好，我自己拎相机。上回你把包往地上一搁，我心也跟着颠了一下。", "emotion": "嗔怪",
+          "actionId": "", "to": "confide"
+        },
+        {
+          "id": "write", "name": "换封家书", "example": "我不去车站了。你把磁带寄给我，我给你写封信。",
+          "keywords": "不去车站，寄给我，写封信，回信，家书，寄带子，信封",
+          "line": "你连张明信片都没给我寄过。来，咱俩先把地址对一遍。", "emotion": "将信将疑",
+          "actionId": "", "to": "envelope"
+        }
+      ]
+    },
+    {
+      "id": "confide",
+      "chapterId": "departure",
+      "route": "送站线",
+      "name": "箱子归你",
+      "line": "林岚念叨着哪只轮子不灵。「到了检票口，你就把箱子给我。还有……我能跟你要样东西吗？」",
+      "pose": "桌前",
+      "mode": "guided",
+      "goal": "你想要一个拥抱，却习惯用玩笑岔开。豆子可以先提早饭或者帮忙搬东西。等对方真心问起或主动想抱你，再答应。",
+      "facts": "两人约好一起去车站，豆子负责行李箱，你自己背相机。你们长大以后很少拥抱，明早在检票口分别。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "hug", "name": "把手空出来", "example": "要个抱抱？我把箱子放稳了，两只手都给你。",
+          "keywords": "抱抱，抱你，拥抱，两只手，抱一下",
+          "line": "嗯。得抱久一点。别像过年那回，拍我两下就去抢红包。", "emotion": "害羞",
+          "actionId": "", "to": "crossing"
+        },
+        {
+          "id": "voice", "name": "听她亲口说", "example": "你说吧，我等着听。",
+          "keywords": "你说，说吧，想要什么，等着听，要什么",
+          "line": "明早到检票口，你能不能抱我一下？……行了，我说出来了。", "emotion": "鼓起勇气",
+          "actionId": "", "to": "crossing"
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "chapterId": "departure",
+      "route": "送站线",
+      "name": "慢一点",
+      "line": "检票口，箱子没放稳，轱辘歪歪扭扭地往前跑。林岚伸脚勾住它。你俩谁都没撒手。后面的大爷绕过去，顺手替你们把拉杆按了下去。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": true,
+      "branches": []
+    },
+    {
+      "id": "envelope",
+      "chapterId": "departure",
+      "route": "家书线",
+      "name": "收件人",
+      "line": "桌上多了一只牛皮纸信封。林岚念完你的地址，停了笔。「你回信的时候，收件人写什么？」",
+      "pose": "桌前",
+      "mode": "guided",
+      "goal": "想听豆子叫你一声林老板。可以开玩笑、多拟几个称呼，也可以说说照相馆想挂什么招牌。",
+      "facts": "约好把旧磁带寄给豆子，豆子给你回一封手写信。你刚盘下照相馆，门口的旧招牌还没换。",
+      "ending": false,
+      "branches": [
+        {
+          "id": "boss", "name": "提前道贺", "example": "林老板亲启。祝照相馆开张大吉。",
+          "keywords": "林老板，老板，开张，开业，照相馆，亲启",
+          "line": "头一个叫我林老板的，往后拍证件照一律免费。", "emotion": "得意",
+          "actionId": "seal_tape", "to": "post"
+        },
+        {
+          "id": "sister", "name": "写家里的称呼", "example": "写姐姐收，落款是豆子。",
+          "keywords": "姐姐收，写姐姐，落款，豆子，收件人",
+          "line": "信封上得有大名。信里头嘛，第一行就这么写。", "emotion": "亲昵",
+          "actionId": "seal_tape", "to": "post"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "chapterId": "departure",
+      "route": "家书线",
+      "name": "第一封信",
+      "line": "磁带寄到后，你趴在桌上写了整整一页。照相馆开张那天，林岚发来一张照片。柜台上立着一只相框，里面裱着你的信。最底下一行被她圈了出来。「下个月，我坐早班车来看你。」",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": true,
+      "branches": []
+    },
+    {
+      "id": "countdown",
+      "chapterId": "departure",
+      "route": "合影线",
+      "name": "相机放低点",
+      "line": "林岚拿起相机比了比。取景器遮住右眼，她又把相机往下挪了一寸。「隔着玻璃，怎么知道你什么时候按？」",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": false,
+      "branches": [
+        {
+          "id": "seven", "name": "一起数到七", "example": "你看我的手势。咱俩数到七，一起按。",
+          "keywords": "数到七，第七秒，数七，手势，一起按，数到7",
+          "line": "你可别数到六就偷按啊。我得把眼睛睁大点。", "emotion": "笑意",
+          "actionId": "", "to": "photo_finish"
+        }
+      ]
+    },
+    {
+      "id": "photo_finish",
+      "chapterId": "departure",
+      "route": "合影线",
+      "name": "玻璃上的合影",
+      "line": "第七秒，两只快门一起响了。洗出来才发现，每张照片里都有两个人。一个在车窗那边，一个浅浅地映在玻璃上。林岚把两张拼在一起，又把父亲那张摊平，配了个足够宽的相框。",
+      "pose": "桌前",
+      "mode": "fixed",
+      "ending": true,
+      "branches": []
+    }
+  ],
+  "actions": [
+    { "id": "press_play", "label": "按下播放键", "from": "桌前", "to": "桌前", "shot": "play", "ms": 1800 },
+    { "id": "seal_tape", "label": "装入信封", "from": "桌前", "to": "桌前", "shot": "mail", "ms": 2000 },
+    { "id": "close_drawer", "label": "合上抽屉", "from": "桌前", "to": "桌前", "shot": "keep", "ms": 1600 }
+  ]
+}

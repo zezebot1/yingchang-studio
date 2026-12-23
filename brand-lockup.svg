@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 120" width="296" height="120" role="img" aria-label="映场"><title>映场</title><defs>
+ <linearGradient id="jade" gradientUnits="userSpaceOnUse" x1="23" y1="14" x2="72" y2="98"><stop stop-color="#95F9C9"/><stop offset=".40" stop-color="#0CE2CF"/><stop offset=".64" stop-color="#00A8B7"/><stop offset="1" stop-color="#00DBBF"/></linearGradient>
+ <linearGradient id="iris" gradientUnits="userSpaceOnUse" x1="99" y1="14" x2="58" y2="90"><stop stop-color="#9694FF"/><stop offset=".52" stop-color="#6043FE"/><stop offset="1" stop-color="#8B80FA"/></linearGradient>
+</defs><path fill-rule="evenodd" fill="url(#jade)" d="M9 16H34Q38 16 40.8 19.8L59.8 45L79.2 19.8Q82 16 86 16H111Q115.8 16 113 20L81.2 63.2Q78.5 67 77.8 71.2L71.8 100Q71 104 66.7 104H42Q38 104 38.8 100L43.8 76Q44.9 70.6 41.4 65.8L7 20Q4.2 16 9 16Z M52 53Q52 50.2 54.6 51.5L68.8 58.7Q71.4 60 68.8 61.3L54.6 68.5Q52 69.8 52 67Z"/><path fill="url(#iris)" d="M41.6 86.5C45 80 54 77.1 63.5 72.4C72.8 67.8 78.8 65.8 82.2 61.84L113 20Q115.8 16 111 16H86Q82 16 79.2 19.8L59.8 45Q57.2 48.1 52.6 51.5Q53.2 50.8 54.6 51.5L68.8 58.7Q71.4 60 68.8 61.3L54.6 68.5Q45 73 43.9 76.6Z"/><g transform="translate(128,22.5) scale(.75)"><g fill="#F7F8FA" transform="translate(6) skewX(-5)">
+ <path fill-rule="evenodd" d="M1 9H35V91H1ZM13 21V43H23V21ZM13 55V79H23V55Z"/>
+ <path d="M42 18H93V54H99V66H37V54H42ZM54 30V54H81V30Z" fill-rule="evenodd"/>
+ <path d="M61 3H75V46C75 73 64 88 40 98V84C55 76 61 65 61 45Z M75 62C80 73 88 80 99 84V98C81 93 69 81 65 67Z"/>
+ <g transform="translate(108)">
+  <path d="M1 27H34V40H1ZM12 5H25V79L12 83ZM0 78L34 68V81L0 92Z"/>
+  <path d="M37 8H95V19L65 40H99L97 83Q96.5 96 84 96H72V84H80Q84 84 84.4 80L86 52H37V41L68 20H37Z"/>
+  <path d="M50 50H62C59 63 49 76 36 82V69C43 64 48 57 50 50ZM70 50H82C79 72 65 90 44 98V85C59 77 68 64 70 50Z"/>
+ </g></g></g></svg>

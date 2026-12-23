@@ -1,0 +1,827 @@
+/* Story graph actions share the same controls as the scene editor. */
+.wf.uhas .ubar {
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wf.uhas .ubar button {
+  flex: none;
+  padding-inline: 10px;
+}
+.wf.uhas .ubar .newBeat {
+  background: #253c37;
+  color: #9deddb;
+}
+.wf.uhas .ubar .newChapter {
+  color: #cde2de;
+}
+.wf.uhas .ubar .newChapter:after {
+  content: '';
+  position: relative;
+  right: -11px;
+  width: 1px;
+  height: 13px;
+  background: #38403f;
+}
+.wf.uhas .uboard .chapterQuick {
+  display: flex;
+  position: absolute;
+  z-index: 3;
+  gap: 4px;
+  font-size: 13px;
+  color: #b5c4cb;
+  border: 1px solid #363f43;
+  border-radius: 7px;
+  background: #22272a;
+}
+.wf.uhas .uboard .chapterQuick:hover {
+  color: #bef8e8;
+  background: #253c37;
+}
+.wf.uhas .uhead[aria-expanded='true'] {
+  padding-right: 112px;
+}
+.wf .uscene .choicePad {
+  visibility: hidden;
+}
+.wf .uscene .sceneFirst {
+  font-size: 13px;
+  color: #9ad9ce;
+}
+.wf .uboard .sceneRules {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #bcc7d0;
+  white-space: nowrap;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: 7px;
+  text-align: left;
+  pointer-events: auto;
+  line-height: 1.4;
+}
+.wf .uboard .sceneRules span,
+.wf .editorRules span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.wf .uboard .sceneRules small {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #a6b6bd;
+  font-size: 12px;
+  margin: 0;
+}
+.wf .uboard .sceneRules:hover,
+.wf .uboard .sceneRules:focus-visible {
+  background: #364344;
+  color: #fff;
+}
+.wf .uboard .sceneRules.hasRules {
+  background: #273938;
+  color: #d2ece5;
+}
+.wf .uboard .sceneRules:is(:hover, :focus-visible, .hasRules) small {
+  color: #8de5ca;
+}
+.wf .uboard .movingScene + .sceneRules {
+  visibility: hidden;
+}
+.wf .editorRules {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.wf .editorRules [data-unify='rules'] {
+  min-width: 0;
+  white-space: nowrap;
+}
+.wf .editorRules span {
+  color: #b1c1c1;
+  font-size: 12px;
+}
+.wf .editorRules [data-unify='branch'] {
+  flex: none;
+  color: #b2bfcc;
+}
+.wf .editorRules svg {
+  flex: none;
+}
+@container workspace (max-width:715px) {
+  .wf.uhas .ubar button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .wf.uhas .ubar .newChapter:after {
+    right: -7px;
+  }
+}
+#dialog.ycBox .quickBeat label:not(.clipPick) {
+  color: #c4cfd8;
+}
+@media (max-width: 520px) {
+  .wf.ufocused .beatEditor.ueditor > footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wf.ufocused .beatEditor.ueditor > footer .wsp {
+    display: none;
+  }
+  .wf.ufocused .beatEditor.ueditor > footer button {
+    justify-content: center;
+    min-height: 38px;
+  }
+}
+/* Short beat form and canvas */
+dialog.ycBox:has(.quickBeat) {
+  width: min(498px, calc(100vw - 24px));
+  padding: 22px 24px;
+  border-radius: 19px;
+  background: #191c20;
+  border: 1px solid #3e444e;
+  box-shadow: 0 28px 95px #0009;
+}
+dialog.ycBox:has(.quickBeat) h2 {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+dialog.ycBox:has(.quickBeat) #editForm {
+  gap: 12px;
+}
+.quickBeat,
+.quickBeat label,
+.quickBeat details[open] {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.quickBeat {
+  gap: 16px;
+  margin: 4px 0 2px;
+  color: #bac4ce;
+  font-size: 13px;
+}
+.quickBeat .beatTypes {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  background: #101215;
+  border: 1px solid #30353b;
+  border-radius: 12px;
+  padding: 4px;
+}
+.quickBeat .beatTypes label:nth-child(-n + 4) {
+  grid-column: span 3;
+}
+.quickBeat .beatTypes label {
+  grid-column: span 4;
+  cursor: pointer;
+  display: block;
+  position: relative;
+}
+.quickBeat .beatTypes input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.quickBeat .beatTypes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 0;
+  border-radius: 8px;
+  color: #a9b3bf;
+  font-size: 14px;
+  font-weight: 550;
+}
+.quickBeat .beatTypes input:checked + span {
+  color: #98ebd6;
+  background: #243b37;
+}
+.quickBeat .beatTypes input[value='video']:checked + span {
+  background: #233749;
+  color: #98cfff;
+}
+.quickBeat .beatTypes input:is([value='condition'], [value='variable']):checked + span {
+  background: #403522;
+  color: #f4cd83;
+}
+.quickBeat .beatTypes input:is([value='ai'], [value='choice']):checked + span {
+  color: #d6baff;
+  background: #382e49;
+}
+.quickBeat .beatTypes input[value='end']:checked + span {
+  color: #ffd5a8;
+  background: #433428;
+}
+.quickBeat .beatTypes input:focus-visible + span {
+  outline: 1px solid currentColor;
+}
+.quickBeat .beatTypes input:disabled + span {
+  opacity: 0.4;
+  cursor: default;
+}
+.quickBeat :is(input:not([type='radio']), select, textarea) {
+  width: 100%;
+  margin: 0;
+  background: #111418;
+  border: 1px solid #393f45;
+  padding: 11px 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  border-radius: 10px;
+}
+.quickBeat textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+.quickBeat textarea:focus {
+  outline: 0;
+  border-color: #76cbb9;
+}
+.quickBeat summary,
+.beatExtras summary {
+  cursor: pointer;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  color: #9eabb7;
+  font-size: 13px;
+}
+.quickBeat summary span,
+.beatOption label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quickBeat details[open] summary svg {
+  transform: rotate(180deg);
+}
+.quickBeat details[open] label {
+  margin-top: 9px;
+}
+#dialog.ycBox:has(.quickBeat) #editForm {
+  grid-template-columns: minmax(0, 1fr);
+}
+.quickBeat .beatCopy,
+.quickBeat .nodePanel,
+.varFields,
+.clipFields {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.quickBeat .nodePanel {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.quickBeat details[open] [data-extra-name] {
+  min-width: 0;
+}
+.quickBeat .beatCopy label {
+  margin: 0;
+  cursor: text;
+  line-height: 1.5;
+}
+.quickBeat .beatTypes span {
+  white-space: nowrap;
+}
+.varFields .varNew,
+.varFields .varChange {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+.varFields small,
+.clipFields small {
+  color: #9caab8;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#dialog .quickBeat .clipFields .clipPick,
+.wf .beatEditor .clipFields .clipPick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #b6dfff;
+  background: #1e2b3a;
+  padding: 15px;
+  border: 1px dashed #587798;
+  border-radius: 10px;
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+}
+#dialog .quickBeat .clipFields .clipPick:focus-within,
+.wf .beatEditor .clipFields .clipPick:focus-within {
+  outline: 2px solid #9edcf3;
+}
+#dialog .quickBeat .clipPick input,
+.wf .beatEditor .clipPick input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+}
+.clipFields .clipPreview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d0e11;
+}
+.clipFields video {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  max-height: min(235px, 28vh);
+}
+.clipFields .clipPreview button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  min-height: 30px;
+  background: #121316dd;
+  color: #cfede7;
+  border: 1px solid #ffffff30;
+  padding: 4px 10px;
+}
+.clipFields .clipError {
+  color: #ffb2aa;
+}
+.clipFields [data-clip-status]:empty {
+  display: none;
+}
+.wf .beatEditor header select[data-edit-kind] {
+  margin: 0;
+  padding: 0 28px 0 11px;
+  min-width: 82px;
+  max-width: 140px;
+  width: auto;
+  height: 32px;
+  line-height: 30px;
+  font-size: 13.5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background-color: #202630;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c3cdd9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 12px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  color: #edf1f6;
+  vertical-align: middle;
+}
+.wf .beatEditor .beatRules {
+  display: grid;
+  gap: 8px;
+}
+.wf .beatEditor .beatRule {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #453e31;
+  background: #28251e;
+}
+.wf .beatEditor .beatRule[data-default] {
+  background: #202728;
+  border-color: #374746;
+}
+.beatEditor .beatRule .ruleDest {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 4px;
+}
+.beatEditor .beatRule .ruleDest span {
+  font-size: 12px;
+  color: #e7c381;
+}
+.beatEditor .beatRule[data-default] .ruleDest span {
+  color: #91decd;
+}
+.beatEditor .beatRule .ruleTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.wf .beatEditor .beatRule:first-child [data-priority] {
+  visibility: hidden;
+}
+.wf .beatEditor .beatRule [data-priority] {
+  padding: 6px;
+  border-radius: 6px;
+}
+@media (max-width: 490px) {
+  #dialog.ycBox:has(.quickBeat) {
+    padding: 16px;
+  }
+  .quickBeat .beatTypes span {
+    font-size: 13px;
+    gap: 5px;
+    flex-direction: column;
+    line-height: 1.25;
+    padding: 7px 0;
+  }
+  .quickBeat .beatTypes input {
+    min-height: 0;
+  }
+}
+@container workspace (max-width:520px) {
+  .wf .beatEditor .beatRule {
+    flex-wrap: wrap;
+  }
+  .wf .beatEditor .beatRule .ruleTools {
+    margin-left: auto;
+  }
+  .wf .beatEditor .beatMeta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.wf .beatEditor [hidden],
+.quickBeat [hidden],
+#composer[hidden] {
+  display: none !important;
+}
+.wf.ufocused .ueditor.beatEditor {
+  width: min(620px, 100%);
+}
+.wf.ufocused .beatEditor .stageplan {
+  display: block;
+}
+.wf .beatEditor .beatMeta {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 12px;
+}
+.wf .beatEditor .stageplan textarea[data-ucline] {
+  min-height: 96px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.wf .beatEditor .beatOption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 10px;
+}
+.wf .beatEditor .beatOption .settings {
+  height: 40px;
+}
+.wf .beatEditor .beatNext {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #9ae0cb;
+}
+.beatExtras {
+  padding-top: 14px;
+  border-top: 1px solid #ffffff14;
+}
+.beatExtras .playerMoves {
+  margin-block: 12px;
+}
+.wf.uhas .sceneWrap:is(.beatTalk, .beatAsk) .utag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #142e2c;
+  color: #9aebd8;
+  font-weight: 550;
+}
+.wf.uhas .sceneWrap.beatAsk .utag {
+  background: #382e48;
+  color: #dbbdff;
+}
+.wf.uhas .sceneWrap.beatTalk .uscene {
+  border-color: #40655e;
+}
+.wf.uhas .sceneWrap.beatAsk .uscene {
+  border-color: #685181;
+}
+.wf.uhas .sceneWrap.beatTalk .uscene .scriptquote {
+  background: #1e302f;
+}
+.wf.uhas .sceneWrap.beatAsk .uscene .scriptquote {
+  background: #30293d;
+}
+.wf.uhas .sceneWrap.beatTalk .uscene p {
+  color: #9bcaba;
+}
+.wf.uhas .sceneWrap.beatTalk .outPort {
+  background: #23443e;
+  color: #a9f6de;
+  border-color: #6bb6a1;
+}
+.wf.uhas .sceneWrap.beatAsk .outPort {
+  background: #453459;
+  color: #e3c9ff;
+  border-color: #a68acd;
+}
+.wf.uhas .sceneWrap .outPort::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+.wf.uhas .sceneWrap:has(.linkTarget) .uscene {
+  box-shadow: 0 0 0 7px #ffbc7e2c;
+}
+#composer .listenBeat {
+  background: #ffffff0d;
+  color: #b9ccce;
+}
+#composer .listenBeat[aria-pressed='true'] {
+  background: #853f43;
+  color: white;
+}
+#composer #say {
+  min-width: 0;
+}
+@container workspace (max-width:600px) {
+  .wf.listStory.uhas .uboard .chapterQuick {
+    display: none;
+  }
+  .wf.listStory.uhas .uscene .choicePad {
+    display: none;
+  }
+  .wf.listStory.uhas .sceneFirst {
+    font-size: 0;
+  }
+  .wf.listStory.uhas .sceneFirst:after {
+    content: '点上方「添加节点」继续创作';
+    font-size: 12px;
+  }
+  .wf.listStory.uhas .uboard .sceneRules {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 36px;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 0 0 12px 12px;
+    background: #20262a;
+    border: 1px solid #40484f;
+    border-top: 0;
+  }
+  .wf.listStory.uhas .uboard .sceneRules.hasRules {
+    background: #243433;
+  }
+  .wf.listStory.uhas .uboard .sceneRules small {
+    font-size: 11px;
+  }
+  .wf.listStory.uhas .ruleCard .uscene {
+    border-radius: 12px 12px 0 0;
+  }
+  .wf.listStory.uhas .ruleCard .mexit {
+    overflow-wrap: anywhere;
+  }
+}
+@container workspace (max-width:430px) {
+  .wf.uhas .ubar {
+    max-width: calc(100% - 12px);
+  }
+  .wf.uhas .ubar button {
+    padding-inline: 5px;
+  }
+  .wf.uhas .ubar .newBeat:before,
+  .wf.uhas .ubar .newChapter:before {
+    content: '+';
+    line-height: 1;
+  }
+  .wf.uhas .ubar .newBeat,
+  .wf.uhas .ubar .newChapter {
+    gap: 2px;
+  }
+}
+/* Isolate this sheet from the legacy project dialogs. */
+#dialog.ycBox:has(.storySheet) {
+  --sx: #8be2ce;
+  --sline: #353d42;
+  --sfield: #13171a;
+  color-scheme: dark;
+  color: #edf1f4;
+  background: #1b1f22;
+  border: 1px solid var(--sline);
+  box-shadow: 0 12px 68px #0008;
+  border-radius: 18px;
+  max-width: min(538px, 95vw);
+  width: 100%;
+  padding: 21px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #465057 transparent;
+}
+#dialog.ycBox:has(.storySheet)::backdrop {
+  background: #080b0ecc;
+  backdrop-filter: blur(5px);
+}
+#dialog.ycBox:has(.storySheet) #modalTitle {
+  font-size: 18px;
+  color: #f3f6f7;
+}
+#dialog.ycBox:has(.storySheet) #editForm {
+  display: grid;
+  gap: 14px;
+  margin-top: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#dialog .storySheet,
+#dialog .storySheet .flowRules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+#dialog .storySheet label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+  color: #d1d8dc;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+#dialog .storySheet :is(input, textarea, select) {
+  font: inherit;
+  font-size: 14px;
+  background: var(--sfield);
+  padding: 8px 10px;
+  color: #eff5f6;
+  border: 1px solid var(--sline);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 39px;
+  outline: 0;
+  border-radius: 8px;
+  margin: 0;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+#dialog .storySheet :is(input, textarea)::placeholder {
+  color: #767f86;
+}
+#dialog .storySheet :is(input, textarea, select):focus-visible {
+  border-color: #60bba8;
+  box-shadow: 0 0 0 2px #70c4ad18;
+}
+#dialog .storySheet :is(input, select):disabled {
+  background: #202528;
+  color: #78838c;
+}
+#dialog .storySheet .flowPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#dialog .storySheet .flowPair[hidden] {
+  display: none;
+}
+#dialog .storySheet .short {
+  grid-template-columns: minmax(0, 1fr) 28%;
+}
+#dialog .storySheet .transition {
+  border-top: 1px solid var(--sline);
+  padding-top: 14px;
+}
+#dialog .storySheet .flowRuleHead,
+#dialog .storySheet summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--sx);
+  font-size: 14px;
+}
+#dialog .storySheet .flowRuleHead {
+  border-top: 1px solid var(--sline);
+  padding-top: 14px;
+}
+#dialog .storySheet [data-clear-rules] {
+  margin-left: auto;
+  background: transparent;
+  color: #a6bbc3;
+  padding: 1px 3px;
+  border: 0;
+  font-size: 12px;
+}
+#dialog .storySheet [data-clear-rules]:hover {
+  color: var(--sx);
+}
+#dialog .storySheet small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #9eacb4;
+  margin: -6px 0 0;
+}
+#dialog .storySheet .ruleSummary {
+  font-size: 13px;
+  line-height: 1.55;
+  display: block;
+  padding: 11px 12px;
+  background: #203330;
+  color: #b0e7da;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#dialog .storySheet summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #36413f;
+  background: #202b2b;
+}
+#dialog .storySheet summary:after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: rotate(45deg);
+  margin: -4px 3px 0 4px;
+}
+#dialog .storySheet summary span {
+  font-size: 12px;
+  margin-left: auto;
+  color: #a6b7b8;
+}
+#dialog .storySheet .addRules[open] summary:after {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+#dialog .storySheet .addRules[open] .flowRuleHead {
+  border: 0;
+}
+#dialog:has(.storySheet) #editForm > .row.split:last-child {
+  margin: 0;
+  background: #1b1f22;
+  bottom: -21px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--sline);
+  box-shadow: 0 12px 0 12px #1b1f22;
+}
+#dialog:has(.storySheet) #editForm .primary {
+  background: var(--sx);
+  border-color: transparent;
+  color: #092119;
+  font-weight: 600;
+}
+#dialog:has(.storySheet) #editForm .primary:hover {
+  background: #abf3df;
+}
+#dialog:has(.storySheet) .outlineBtn,
+#dialog:has(.storySheet) .minor {
+  background: transparent;
+  color: #c7d0d4;
+  border-color: var(--sline);
+}
+#dialog:has(.storySheet) #formError {
+  color: #ff9e98;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 490px) {
+  #dialog.ycBox:has(.storySheet) {
+    padding: 16px;
+  }
+  #dialog .storySheet .flowPair {
+    gap: 9px;
+  }
+  #dialog:has(.storySheet) #editForm > .row.split:last-child {
+    bottom: -16px;
+  }
+}

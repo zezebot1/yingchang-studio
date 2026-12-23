@@ -1,0 +1,994 @@
+/* Two peer work areas share a project and the same actor catalogue. */
+.wf .wtop .wmark {
+  width: 28px;
+  height: 28px;
+}
+.wf .workspaceTabs {
+  display: flex;
+  flex: none;
+  width: auto;
+  height: 42px;
+  order: 0;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  border: 1px solid #30353b;
+  background: #101316;
+  align-items: center;
+}
+.wf .workspaceTabs button {
+  height: 34px;
+  flex: none;
+  color: #a7b1ba;
+  justify-content: center;
+  font-weight: 500;
+  gap: 7px;
+  padding: 7px 15px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.wf .workspaceTabs button[aria-pressed='true'] {
+  background: #2a413c;
+  color: #a0f2dc;
+}
+.wf .wtop #autosave {
+  margin-left: 10px;
+}
+.wf.inRoles .wwork {
+  background: #111417;
+}
+.wf.inRoles :is(.wchat, .wzoom, .ubar, .ujump, .wexpand, .wplay, .waudience, .wexport, .wundo),
+.wf .wsteps {
+  display: none !important;
+}
+.castDesk {
+  position: absolute;
+  inset: 59px 0 0;
+  overflow: auto;
+  background: radial-gradient(ellipse at 50% 30%, #1e282c66, transparent 64%);
+  color: #f1f4f8;
+}
+.rolePage {
+  height: 100%;
+  max-width: 1700px;
+  min-height: 580px;
+  margin: auto;
+  padding: 18px clamp(24px, 3.4vw, 60px) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.roleHeading,
+.roleHeading > div:last-child,
+.roleShelf h3,
+.roleCaption,
+.roleCaption > div:last-child,
+.roleInspector dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.wf .roleHeading h1 {
+  font-weight: 650;
+  font-size: 26px;
+  letter-spacing: 0.05em;
+}
+.wf .roleHeading p {
+  font-size: 14px;
+  color: #9da8b4;
+}
+.wf .roleHeading button,
+.wf .roleCTA button {
+  padding: 10px 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+}
+.wf .roleHeading button {
+  width: auto;
+}
+.wf .importRole {
+  background: #24282d;
+  border: 1px solid #393e45;
+  color: #e3e9ef;
+}
+.roleColumns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(238px, 21%, 330px) minmax(290px, 1fr) clamp(268px, 24%, 336px);
+  gap: 16px;
+  min-height: 0;
+}
+.roleColumns > section {
+  background: #191c20;
+  border-radius: 17px;
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid #2e343a;
+}
+.roleColumns h3 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+  font-size: 16px;
+}
+.roleShelf {
+  display: flex;
+  flex-direction: column;
+  padding: 19px 13px 14px;
+}
+.roleShelf h3 {
+  padding: 0 7px 18px;
+}
+.roleShelf h3 span {
+  font-weight: 400;
+  font-size: 12px;
+  color: #bbc6cd;
+  line-height: 22px;
+  min-width: 23px;
+  text-align: center;
+  border-radius: 8px;
+  background: #282c31;
+}
+.roleList {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wf .roleList .castItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: #202429;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.wf .castItem.selected {
+  background: #203531;
+  border-color: #46786d;
+}
+.wf .castItem.selected > svg {
+  color: var(--ac);
+  margin-left: auto;
+}
+.castItem span {
+  min-width: 0;
+}
+.castItem i {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 7px;
+  flex: none;
+  color: #9daeb5;
+  background: linear-gradient(145deg, #343f48, #23282e);
+}
+.castItem img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: center 25%;
+}
+.wf .castItem b,
+.wf .castItem small {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.wf .castItem b {
+  font-size: 14px;
+}
+.wf .castItem small {
+  color: #a4b2bb;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.roleExtras {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.wf .roleExtras button {
+  font-size: 12px;
+  width: 100%;
+  color: #a7b3bf;
+  justify-content: start;
+  padding: 9px;
+}
+.roleColumns .roleStage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 42%, #394148 2%, #252b30 60%, #1a1f24);
+}
+.roleCaption {
+  position: absolute;
+  z-index: 3;
+  inset: 20px 23px auto;
+  align-items: start;
+  pointer-events: none;
+}
+.roleCaption span,
+.roleInspector label,
+.sourceTitle,
+.rotateTip {
+  font-size: 13px;
+  color: #b3bfc9;
+  letter-spacing: 0.025em;
+}
+.wf .roleCaption h2 {
+  font-size: 24px;
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  max-width: 250px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wf .roleCaption button {
+  pointer-events: auto;
+  background: #10131785;
+  border: 1px solid #ffffff1a;
+  color: #e9edf1;
+}
+.roleView,
+.roleView .wnbody,
+.roleView .wvwrap,
+.roleView .wview {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  border: 0;
+  position: absolute;
+  background: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  display: block;
+}
+.roleView .wnbody:not(:has(.wview)) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-direction: column;
+  width: min(82%, 340px);
+  margin: auto;
+  padding-top: 34px;
+}
+.roleView .wblank {
+  height: auto;
+  min-height: 145px;
+}
+.roleView .wblank small {
+  max-width: 265px;
+}
+.roleView .wview > canvas,
+.motionViewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #14171f;
+}
+.roleView .wtag,
+.roleView .wvstatus {
+  position: absolute;
+  bottom: 18px;
+  top: auto;
+  left: 18px;
+  right: auto;
+  font-size: 12px;
+  background: #101518aa;
+  border: 1px solid #ffffff12;
+  border-radius: 7px;
+  padding: 4px 9px;
+  color: #d9e2e8;
+  pointer-events: none;
+}
+.roleView .wvstatus {
+  left: auto;
+  right: 18px;
+}
+.rotateTip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  color: #dce4ea;
+  background: rgba(12, 15, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  padding: 4px 12px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.roleInspector {
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wf .roleInspector label {
+  display: block;
+  margin: 8px 0 6px;
+}
+.wf .roleInspector .roleNameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.wf .roleInspector .roleNameRow input:not([type='file']) {
+  margin-top: 0;
+  flex: 1;
+  min-width: 0;
+}
+.wf .roleInspector button.roleColorBtn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--rc, #f0dca6) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.36);
+}
+.wf .roleInspector button.roleColorBtn:hover {
+  background: var(--rc, #f0dca6) !important;
+  transform: scale(1.12);
+}
+.wf .roleInspector input:not([type='file']) {
+  margin-top: 8px;
+  font-size: 14px;
+  padding: 9px 12px;
+  background: #121519;
+}
+.wf .roleInspector .sourcePic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  height: clamp(88px, 14vh, 138px);
+  min-height: 82px;
+  overflow: hidden;
+  color: #ced8e2;
+  background: #242a30;
+  border-radius: 12px;
+  border: 1px dashed #444d56;
+}
+.wf .sourcePic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wf .sourcePic span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 8px;
+  right: 9px;
+  font-size: 12px;
+  padding: 6px 9px;
+  background: #101519ce;
+  border-radius: 7px;
+}
+.roleInspector small,
+.wf .roleInspector p {
+  color: #909da9;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.wf .roleInspector dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 12px;
+  align-items: center;
+  margin: 0;
+  border-top: 1px solid #32383e;
+  padding: 9px 0 4px;
+}
+.roleInspector dt {
+  color: #9ba8b5;
+  white-space: nowrap;
+}
+.roleInspector dd {
+  margin: 0;
+  text-align: right;
+  color: #edf4fa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf .roleMotionBox {
+  background: #13171b;
+  border: 1px solid #2c333b;
+  border-radius: 11px;
+  padding: 9px 11px;
+  display: grid;
+  gap: 5px;
+}
+.wf .roleMotionBox strong {
+  font-size: 12px;
+  color: #a4e8d5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wf .roleMotionBox button {
+  padding: 7px 10px;
+  font-size: 12px;
+  justify-content: space-between;
+  width: 100%;
+  background: #20262c;
+  border: 1px solid #353e47;
+  color: #dbe4ec;
+}
+.wf .roleMotionBox button:hover {
+  border-color: #5ea897;
+  color: #fff;
+}
+.roleCTA {
+  margin-top: auto;
+  display: grid;
+  gap: 9px;
+}
+.wf .opgo .starterCast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.wf .opgo .starterCast select {
+  width: auto;
+  max-width: 186px;
+  padding: 7px 10px;
+  background: #222a2d;
+}
+.wf .ueditor .motionPolicy {
+  padding: 10px 12px;
+  border: 1px solid #393f46;
+  border-radius: 10px;
+  display: grid;
+  gap: 6px;
+  background: #171b1e;
+}
+.motionPolicy > div:first-child,
+.playerMoves,
+.chooseAct {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.motionPolicy > div:first-child {
+  justify-content: space-between;
+}
+.wf .motionPolicy strong {
+  font-size: 13px;
+  font-weight: 550;
+  color: #e9f0f2;
+}
+.wf .motionPolicy button {
+  font-size: 13px;
+  padding: 3px;
+  color: var(--ac);
+}
+.wf .motionPolicy small {
+  margin: 0;
+  color: #a7b2bb;
+  font-size: 12px;
+}
+.playerMoves {
+  flex-wrap: wrap;
+  max-height: 96px;
+  overflow: auto;
+}
+.wf .playerMoves label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  margin: 0;
+  position: relative;
+}
+.wf .playerMoves input[type='checkbox'] {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.wf .playerMoves span {
+  background: #252a2f;
+  color: #adb9c1;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid #363f45;
+}
+.wf .playerMoves input:checked + span {
+  background: #203c35;
+  border-color: #427668;
+  color: #a8eddc;
+}
+.wf .playerMoves input:checked + span:before {
+  content: '✓ ';
+  font-size: 11px;
+}
+.wf .playerMoves input:focus-visible + span {
+  outline: 2px solid var(--ac);
+}
+.wf .wmodal:has(.motionRoom) {
+  width: min(820px, 94vw);
+}
+.motionRoom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.motionScreen {
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #252b30;
+}
+.motionViewport {
+  position: absolute;
+  inset: 0;
+}
+.motionRows {
+  max-height: 350px;
+  overflow: auto;
+  margin: 10px 0;
+}
+.motionRow {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-bottom: 1px solid #333a40;
+}
+.wf .motionRow .motionPreview {
+  flex: 1;
+  text-align: left;
+  justify-content: start;
+  gap: 13px;
+}
+.wf .motionRow .wtriangle {
+  position: static;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  background: #334243;
+  border-radius: 50%;
+  color: var(--ac);
+}
+.wf .motionRow .motionPreview small {
+  display: block;
+  font-size: 11px;
+  color: #9cabb4;
+}
+.motionRow .using,
+.motionRow .playing {
+  color: var(--ac);
+}
+.wf .motionRoom .importRole {
+  width: 100%;
+}
+#console .chooseAct {
+  gap: 8px;
+  color: #b1c2c9;
+  font-size: 13px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+#console .chooseAct select {
+  max-width: min(250px, 100%);
+  width: auto;
+  font-size: 13px;
+  background: #242d31;
+  border: 1px solid #405451;
+  color: #b1e9da;
+  line-height: 1.4;
+  padding: 6px 11px;
+  border-radius: 7px;
+}
+@container workspace (min-width:716px) {
+  .wf.ufocused .wworld {
+    inset: 117px 0 0;
+  }
+  .wf .ueditor .stageplan .beats {
+    padding: 16px 21px;
+    gap: 9px;
+  }
+  .wf .ueditor .stageplan textarea[data-intro] {
+    min-height: 70px;
+  }
+  .wf .ueditor > footer {
+    padding: 9px 15px;
+  }
+  .wf .ueditor .stageplan .dramastill {
+    height: 127px;
+  }
+}
+@container workspace (max-width:1000px) {
+  .wf .wtop #autosave {
+    display: none;
+  }
+  .rolePage {
+    padding: 18px 16px 25px;
+    gap: 16px;
+  }
+  .roleColumns {
+    grid-template-columns: 180px minmax(280px, 1fr) 242px;
+    gap: 9px;
+  }
+  .roleInspector {
+    padding: 16px;
+  }
+  .wf .roleList .castItem {
+    padding: 7px;
+    gap: 7px;
+  }
+  .castItem i {
+    width: 35px;
+    height: 47px;
+  }
+  .rotateTip {
+    display: none;
+  }
+  .wf .workspaceTabs button {
+    padding-inline: 10px;
+  }
+}
+@container workspace (max-width:770px) {
+  .rolePage {
+    min-height: 0;
+    height: auto;
+  }
+  .roleColumns {
+    display: flex;
+    flex-direction: column;
+  }
+  .roleShelf {
+    padding: 12px;
+    gap: 7px;
+  }
+  .roleShelf h3 {
+    padding-bottom: 0;
+  }
+  .roleList,
+  .roleExtras {
+    flex-direction: row;
+    overflow: auto;
+    display: flex;
+    padding: 0;
+  }
+  .roleExtras:empty {
+    display: none;
+  }
+  .wf .roleExtras button,
+  .wf .roleList .castItem {
+    width: auto;
+  }
+  .roleStage {
+    height: min(52dvh, 440px);
+    min-height: 355px;
+  }
+  .roleInspector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+  }
+  .roleInspector h3,
+  .roleInspector .roleCTA {
+    grid-column: 1/-1;
+  }
+  .wf .roleInspector .sourcePic {
+    grid-row: 3/5;
+    grid-column: 2;
+    height: 125px;
+  }
+  .sourceTitle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+  .roleInspector small {
+    grid-column: 1;
+  }
+  .roleInspector dl {
+    grid-column: 1;
+  }
+  .roleCaption {
+    inset: 14px 16px auto;
+  }
+  .wf .roleCaption h2 {
+    font-size: 19px;
+  }
+  .wf .roleHeading h1 {
+    font-size: 22px;
+  }
+  .wf .roleHeading p {
+    display: none;
+  }
+  .wf .roleHeading button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .wf .wtop .workspaceTabs button {
+    gap: 3px;
+    padding: 7px;
+    font-size: 12px;
+  }
+  .wf .wtop .workspaceTabs svg,
+  .wf .wtop em {
+    display: none;
+  }
+  .wf .wtop .wtitle {
+    max-width: 120px;
+  }
+  .wf .opgo .starterCast {
+    width: 100%;
+  }
+}
+@container workspace (max-width:565px) {
+  .wf .wtop .wtitle {
+    max-width: 72px;
+  }
+  .wf .wtop .workspaceTabs {
+    padding: 2px;
+    gap: 0;
+  }
+  .wf .wtop .workspaceTabs button {
+    padding: 7px 6px;
+  }
+  .wf .wtop .wnew,
+  .wf .wtop .wexpand,
+  .wf .wtop .wplay {
+    width: 28px;
+    min-width: 28px;
+  }
+  .wf .wtop .waudience {
+    padding-inline: 6px;
+    flex: none;
+    width: auto;
+    min-width: 61px;
+  }
+  .wf .wtop .workspaceTabs {
+    margin-right: auto;
+  }
+  .wf .wtop .wtitle {
+    flex: 0 1 auto;
+  }
+  .wf .wtop .wbrand,
+  .wf .wtop .wnew,
+  .wf .wtop .wexpand,
+  .wf .wtop .wplay {
+    flex: none;
+  }
+  .wf .wtop .wmark {
+    width: 20px;
+  }
+  .wf .wtop .wbrand {
+    min-width: 23px;
+  }
+  .wf .wtop .wtitle b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wf .wtop .wtitle svg {
+    display: none;
+  }
+  .motionRoom {
+    display: block;
+  }
+  .motionScreen {
+    min-height: 245px;
+  }
+  .wf .motionRows {
+    max-height: 250px;
+  }
+}
+@container workspace (max-width:365px) {
+  .wf.uhas .wtop .wtitle {
+    max-width: 42px;
+  }
+  .wf .wtop .wmark {
+    width: 16px;
+  }
+  .wf .wtop .workspaceTabs button {
+    padding: 6px 4px;
+  }
+}
+.wf.ufocused .wworld {
+  inset: 59px 0 0;
+}
+.wf.ufocused .ubar:empty {
+  display: none;
+}
+.wf.ufocused .uboard {
+  padding: 16px 20px;
+  overflow: hidden;
+}
+.wf.ufocused .ueditor {
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.wf.ufocused .ueditor > header,
+.wf.ufocused .ueditor > footer {
+  position: static;
+  flex: none;
+}
+.wf.ufocused .ueditor .stageplan {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 15px;
+}
+.wf .ueditor .stageplan .rolePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 106px;
+  align-items: end;
+  gap: 12px;
+}
+.wf .ueditor .stageplan .rolePair .dramastill {
+  height: 65px;
+}
+.wf .rolePair .dramastill > span:not(.still) {
+  font-size: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3px;
+  background: linear-gradient(transparent, #111a);
+}
+.wf .rolePair .dramastill > span:not(.still):after {
+  content: '更换分镜';
+  font-size: 11px;
+}
+.wf .ueditor .stageplan .perfgrid {
+  align-items: end;
+}
+.wf .ueditor .previewAct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wf .ueditor .previewAct button {
+  font-size: 12px;
+  padding: 0;
+  gap: 4px;
+  color: var(--ac);
+  line-height: 1.55;
+}
+.wf .ueditor .stageplan .modehint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wf .ueditor .stageplan .loopmap {
+  padding: 7px 10px;
+}
+.wf .uscene .utag {
+  max-width: 70%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-height: 810px) and (min-width: 820px) {
+  .wf.ufocused .uboard {
+    padding-block: 10px;
+  }
+  .wf .ueditor .stageplan .beats {
+    padding: 13px 18px;
+    gap: 7px;
+  }
+  .wf .ueditor .stageplan textarea[data-intro] {
+    min-height: 54px;
+  }
+  .wf .ueditor > footer {
+    padding-block: 6px;
+  }
+}
+@container workspace (max-width:715px) {
+  .wf.ufocused .uboard {
+    padding: 10px 9px;
+  }
+  .wf .ueditor header [data-cmd='liveConfig'] {
+    font-size: 11px;
+  }
+  .wf .ueditor header [data-cmd='liveConfig'] svg {
+    display: none;
+  }
+  .wf .ueditor .stageplan .perfgrid {
+    grid-template-columns: 1fr;
+  }
+  .wf .ueditor .stageplan .perfgrid label {
+    width: 100%;
+  }
+  .wf .ueditor .stageplan .beats {
+    padding: 14px;
+  }
+}
+.wf .uboard .outPort {
+  display: grid;
+  place-content: center;
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  z-index: 3;
+  border: 1px solid #876549;
+  background: #302a24;
+  color: #ffbe83;
+  padding: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+.wf .uboard .outPort:hover,
+.wf .uboard .outPort:focus-visible {
+  color: #1a1916;
+  background: #ffbb81;
+  border-color: #ffbb81;
+  transform: scale(1.2);
+}
+.wf .ulinks .linkDraft {
+  stroke: #ffc58f;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-dasharray: 6 4;
+}
+.wf .uboard .uscene.linkTarget {
+  outline: 3px solid #ffbc7e;
+}
+.wf .uboard .uscene.movingScene {
+  opacity: 0.75;
+  outline: 2px solid var(--ac);
+  z-index: 6;
+  cursor: grabbing;
+}
+.wf .uboard .uscene {
+  touch-action: none;
+  user-select: none;
+}
+@container workspace (max-width:715px) {
+  .wf.listStory .uboard .outPort {
+    display: none;
+  }
+  .wf.listStory .uboard .uscene {
+    touch-action: pan-y;
+  }
+}

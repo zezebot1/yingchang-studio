@@ -1,0 +1,32 @@
+#detourStatus {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  background: #b098ff0f;
+  border: 1px solid #b098ff33;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#detourStatus .detourHeading,
+#detourStatus .detourHeading > div,
+#detourStatus small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#detourStatus .detourHeading { justify-content: space-between; }
+#detourStatus .detourHeading > div { min-width: 0; flex-wrap: wrap; }
+#detourStatus small { color: #c9bbff; font-size: 12px; }
+#detourStatus strong { font-size: 14px; font-weight: 600; color: #f5f1ff; }
+#detourStatus button { flex-shrink: 0; min-height: 32px; }
+#detourStatus details { margin-top: 5px; color: #dad9e9; font-size: 13px; line-height: 1.6; }
+#detourStatus summary { cursor: pointer; }
+#detourStatus summary::marker { color: #b39bea; }
+#detourStatus details:not([open]) summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#detourStatus p { margin: 5px 0 0; color: #bbb9cf; }
+#console:has(#detourStatus) .question strong { display: none; }
+#console:has(#detourStatus) .question { justify-content: flex-end; margin-bottom: 0; }
+@media (max-width: 540px) {
+  #detourStatus { padding: 9px 11px; }
+  #detourStatus .detourHeading > div { flex-direction: column; align-items: flex-start; gap: 2px; }
+  #detourStatus button { min-height: 38px; }
+}

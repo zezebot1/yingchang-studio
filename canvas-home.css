@@ -1,0 +1,1088 @@
+/* Navigation belongs to the application. The character and script switch belongs to the canvas. */
+.wf {
+  --bg: #0e0f11;
+  --panel: #18191c;
+  --line: #ffffff14;
+  --ac: #89edda;
+  --mut: #989ca5;
+  color: #f1f1f3;
+  letter-spacing: 0.05px;
+}
+.wf .ycRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 31px;
+  flex: 0 0 74px;
+  background: #131416;
+  border-right: 1px solid #ffffff0c;
+  z-index: 7;
+  padding-top: 12px;
+}
+.wf .ycRail .railMark {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 38px;
+  padding: 0;
+}
+.railMark img {
+  width: 33px;
+  height: 31px;
+  object-fit: contain;
+}
+.railTabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wf .railTabs button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  min-height: 60px;
+  color: #93969e;
+  font-size: 12px;
+  border: 0;
+  font-weight: 450;
+  border-radius: 13px;
+  line-height: 1.5;
+}
+.railTabs span {
+  height: 23px;
+  display: flex;
+  align-items: center;
+}
+.wf .railTabs button:hover {
+  color: #fff;
+  background: #ffffff08;
+}
+.wf .railTabs button[aria-pressed='true'] {
+  background: #ffffff0c;
+  color: var(--ac);
+  font-weight: 550;
+}
+.wf .wwork {
+  background: var(--bg);
+}
+.wf .wtop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding: 0 20px;
+  border-bottom: 0;
+  background: linear-gradient(#111214 0%, #111214ea 67%, #11121400);
+  gap: 9px;
+}
+.wf .wtop :is(.docTools, .boardTools) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wf .wtop .boardTools {
+  justify-content: flex-end;
+}
+.wf .wtop .wtitle {
+  padding: 6px;
+  max-width: min(16cqw, 210px);
+  font-size: 14px;
+  gap: 9px;
+}
+.wf .wtop .wtitle b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 550;
+}
+.wf .wtop .wnew {
+  flex: none;
+  margin: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  justify-content: center;
+  color: #a4a7ae;
+  background: #ffffff06;
+  border: 1px solid #ffffff16;
+  border-radius: 7px;
+}
+.wf .wtop .workspaceTabs {
+  border: 1px solid #ffffff10;
+  padding: 3px;
+  gap: 3px;
+  background: #1b1c20;
+  border-radius: 12px;
+  height: 38px;
+  justify-self: center;
+  margin: 0;
+}
+.wf .wtop .workspaceTabs button {
+  height: 30px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #a8a9af;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+.wf .wtop .workspaceTabs button[aria-pressed='true'] {
+  color: #fff;
+  background: #383a40;
+  box-shadow:
+    0 1px 4px #0003,
+    inset 0 1px #ffffff0d;
+}
+.wf .wtop .workspaceTabs button[aria-pressed='true'] svg {
+  color: #9bf9e5;
+}
+.wf .wtop .boardTools > :is(.wplay, .waudience, .wi) {
+  border-radius: 9px;
+  height: 34px;
+  flex: none;
+  font-size: 13px;
+}
+.wf .wtop .boardTools .waudience {
+  color: #101312;
+  background: #93efdb;
+}
+.wf .wtop .boardTools .waudience:hover {
+  background: #b9ffed;
+}
+.wf .wtop #autosave {
+  white-space: nowrap;
+  color: #858993;
+}
+.wf .motionDesk,
+.wf .ideaDesk {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.wf:not([data-view='canvas']) :is(.warea, .wtop, .castDesk, .wchat, .wzoom, .ujump, .ubar, .wnodes, .dagNav, .sdShade, .sdOverview, .sdFind, .miniMapWrap) {
+  display: none !important;
+}
+.wf:not([data-view='canvas']) .wwork,
+.wf.inRoles .wwork {
+  pointer-events: auto;
+}
+.wf .warea {
+  background-color: #090b0f;
+}
+.wf.wblankspace .warea {
+  cursor: default;
+  background-color: #0a0c10;
+}
+.wf.wblankspace .wempty:not(:empty) {
+  inset: 59px 0 0;
+  display: flex;
+  padding: 60px 24px;
+  overflow: auto;
+  touch-action: pan-y;
+  align-items: safe center;
+  justify-content: center;
+}
+.wf .blankBoard {
+  position: relative;
+  width: min(100%, 734px);
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  flex: none;
+  margin-block-end: 6.5vh;
+  user-select: none;
+}
+.wf .blankBoard:before,
+.wf .blankBoard:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -175px 0 -176px;
+  z-index: -1;
+  mask-image: radial-gradient(ellipse 52% 52%, black, transparent);
+  background: linear-gradient(
+    135deg,
+    #9d8bff8c 14%,
+    #fb9364ba 30%,
+    #82edcfac 44%,
+    #49c9ffbf 60%,
+    #9974ffcc 80%
+  );
+  opacity: 0.8;
+}
+.wf .blankBoard:before {
+  inset: -130px 0 -175px;
+  opacity: 0.1;
+  filter: blur(35px);
+}
+.wf .blankBoard:after {
+  mask-image:
+    radial-gradient(ellipse 49% 49%, black 15%, transparent),
+    radial-gradient(1.1px 1.1px, black 68%, transparent);
+  mask-composite: intersect;
+  mask-size:
+    100% 100%,
+    20px 20px;
+}
+.wf .blankHint {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  color: #bfc1c6;
+  letter-spacing: 0.4px;
+  line-height: 27px;
+  margin: 0 0 38px;
+}
+.blankHint svg {
+  filter: drop-shadow(0 2px 7px #68acdb55);
+}
+.wf .blankChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 16px;
+}
+.wf .blankChoices .entryTile {
+  position: relative;
+  border-radius: 17px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 21px 23px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  text-align: left;
+  background: #1c1d20;
+  border: 1px solid #ffffff10;
+  box-shadow: 0 10px 30px #00000018;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+  white-space: normal;
+}
+.wf .entryTile.script {
+  --tone: 122, 174, 255;
+}
+.wf .entryTile.agent {
+  --tone: 116, 232, 220;
+}
+.wf .entryTile.manual {
+  --tone: 186, 154, 255;
+}
+.wf .entryTile:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 12% -5%, rgba(var(--tone), 0.085), transparent 78%);
+}
+.wf .entryTile strong {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #f3f3f5;
+  font-weight: 560;
+  margin: 17px 0 5px;
+}
+.wf .entryTile small {
+  font-size: 13px;
+  color: #a6a8b0;
+  line-height: 1.55;
+  font-weight: 400;
+}
+.wf .entryTile > svg {
+  margin-left: -3px;
+  filter: drop-shadow(0 5px 9px rgba(var(--tone), 0.13));
+}
+.wf .entryTile i {
+  position: absolute;
+  top: 23px;
+  right: 19px;
+  color: #777c85;
+  transition: all 0.2s;
+}
+.wf .blankChoices .entryTile:hover,
+.wf .blankChoices .entryTile:focus-visible {
+  background: #25262a;
+  border-color: rgba(var(--tone), 0.48);
+  transform: translateY(-3px);
+}
+.wf .entryTile:hover i {
+  color: rgb(var(--tone));
+  transform: translateX(3px);
+}
+.wf .blankExamples,
+.wf .canvasLead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #858993;
+  gap: 10px;
+  line-height: 20px;
+  font-size: 12px;
+  margin: 24px 0 0;
+}
+.wf .blankExamples button {
+  gap: 6px;
+  background: #18191cdb;
+  border: 1px solid #ffffff0f;
+  font-size: 12px;
+  color: #a9acb3;
+  padding: 4px 10px 4px 13px;
+  border-radius: 20px;
+}
+.wf .blankExamples button:hover {
+  color: #fff;
+  background: #25262a;
+}
+.wf .canvasLead {
+  position: fixed;
+  top: 70px;
+  left: 93px;
+  z-index: 1;
+  margin: 0;
+  gap: 6px;
+  padding: 4px 8px 4px 12px;
+  background: #191b1ef2;
+  border: 1px solid #ffffff12;
+  border-radius: 10px;
+}
+.wf .canvasLead select {
+  color: #d6d8db;
+  margin: 0;
+  max-width: 175px;
+  width: auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 0 0 4px;
+  border: 0;
+  background: #191b1e;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wf .wchat {
+  width: clamp(318px, 24vw, 400px);
+  margin: 12px 12px 12px 0;
+  border: 1px solid #ffffff12;
+  background: #191a1d;
+  border-radius: 18px;
+}
+.wf .wchhead {
+  padding: 0 19px;
+  gap: 8px;
+  border: 0;
+}
+.wf .wchhead b {
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+.wf .wtalk {
+  padding: 10px 16px 15px;
+}
+.wf .whello {
+  margin: auto 0;
+  text-align: center;
+  padding: 0 3px 15px;
+}
+.wf .whello .worbit {
+  margin: 0 auto 17px;
+  width: 60px;
+}
+.wf .whello h2 {
+  margin: 0 0 9px;
+  font-size: 18px;
+  font-weight: 560;
+}
+.wf .whello p {
+  color: #979aa3;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 240px;
+  margin: 0 auto 22px;
+}
+.wf .whello > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.wf .whello .whint {
+  font-size: 12px;
+  padding: 8px 13px;
+  gap: 7px;
+  justify-content: center;
+  width: auto;
+  min-height: 0;
+  border-radius: 30px;
+  background: #232428;
+  border: 1px solid #ffffff0c;
+  color: #d1d3d9;
+}
+.wf .whello .whint svg {
+  height: 14px;
+  width: 14px;
+}
+.wf .wcompose {
+  background: #121316;
+  border: 1px solid #ffffff14;
+  border-radius: 16px;
+  padding: 11px 12px 9px;
+  margin: 0 8px;
+}
+.wf .wcompose:focus-within,
+.wf .ideaEntry:focus-within {
+  border-color: #679c94;
+  box-shadow: 0 0 0 3px #72e8d10a;
+}
+.wf .wcompose textarea {
+  font-size: 13px;
+}
+.wf .wdisclose {
+  color: #777c85;
+  font-size: 11px;
+  line-height: 27px;
+  padding: 0;
+}
+.wf .wcontext {
+  background: transparent;
+  padding: 1px 1px 6px;
+  font-size: 12px;
+  color: #90cbbb;
+}
+.wf dialog.wmodal:has(.nodeForm) {
+  width: min(530px, 94vw);
+  background: #191a1e;
+}
+.wf .wmodal:has(.nodeForm) .wboxhead {
+  padding: 20px 23px;
+  font-size: 17px;
+}
+.wf .wmodal:has(.nodeForm) .wboxbody {
+  padding: 0 23px 22px;
+}
+.wf .nodeForm,
+.wf .splitFields:not([hidden]) {
+  display: grid;
+  gap: 15px;
+}
+.wf .nodeForm label:not(.seedCheck) {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #bfc0ca;
+}
+.wf .nodeForm :is(input:not([type='checkbox']), textarea) {
+  border: 1px solid #34363b;
+  background: #111215;
+  font-size: 14px;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin: 0;
+}
+.wf .nodeForm .seedCheck {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wf .nodeForm .seedCheck input {
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  margin: 0;
+  accent-color: #86e9d3;
+}
+.wf .nodeForm p {
+  color: #92959d;
+  font-size: 12px;
+  margin: 0;
+}
+.wf .nodeForm .formActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+.wf .nodeForm .formActions button {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+.wf .ideaDesk {
+  background: radial-gradient(ellipse 65% 80% at 50% 12%, #142027, transparent 80%), #101113;
+}
+.ideaPage {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(65px, 14vh, 165px) clamp(26px, 6cqw, 76px) 65px;
+}
+.ideaHero {
+  margin: 0 auto clamp(50px, 10vh, 110px);
+  text-align: center;
+  max-width: 790px;
+}
+.wf .ideaHero h1 {
+  font-size: clamp(24px, 3cqw, 38px);
+  letter-spacing: 1px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 0 0 32px;
+}
+.wf .ideaEntry {
+  padding: 18px;
+  background: #1d2024;
+  border-radius: 22px;
+  border: 1px solid #ffffff1a;
+  box-shadow: 0 12px 44px #0002;
+}
+.wf .ideaEntry textarea,
+.wf .ideaEntry textarea:focus {
+  font-size: 16px;
+  line-height: 1.8;
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  box-shadow: none;
+  min-height: 106px;
+  max-height: 270px;
+  resize: none;
+}
+.wf .ideaEntry > div,
+.wf .ideaEntry > div span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  color: #afb4bd;
+}
+.wf .ideaEntry .wprimary,
+.wf .formActions .wprimary {
+  width: auto;
+  flex: none;
+  min-width: 0;
+}
+.wf .ideaEntry > div span svg {
+  color: var(--ac);
+}
+.wf .ideaShelf h2 {
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+.ideaShelf > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.wf .ideaShelf button {
+  display: block;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  border: 1px solid #ffffff17;
+}
+.ideaShelf .still {
+  width: 100%;
+  transition: transform 0.4s;
+}
+.ideaShelf button:hover .still {
+  transform: scale(1.05);
+}
+.conceptMeta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  background: linear-gradient(transparent 20%, #08090bdd);
+  padding: 18px 20px;
+  gap: 4px;
+  color: #fff;
+}
+.conceptMeta small {
+  color: #ddd;
+  font-size: 12px;
+}
+.conceptMeta strong {
+  font-size: 19px;
+  font-weight: 550;
+}
+.conceptMeta svg {
+  position: absolute;
+  bottom: 23px;
+  right: 21px;
+}
+.wf .wtop .boardTools .wplay {
+  width: auto;
+}
+.wf .castDesk {
+  background: radial-gradient(ellipse at 50% 30%, #1e282c52, transparent 64%);
+}
+.wf .roleColumns > section {
+  background: #181a1d;
+  border-color: #ffffff13;
+}
+.wf .roleColumns .roleStage {
+  background: radial-gradient(ellipse at 48% 40%, #34383f 0, #24282e 55%, #191c21);
+}
+.wf .roleInspector input:not([type='file']) {
+  background: #111316;
+}
+@container workspace (max-width:950px) {
+  .wf .wtop {
+    padding-inline: 12px;
+  }
+  .wf .wtop .boardTools {
+    gap: 4px;
+  }
+  .wf .wtop .workspaceTabs button {
+    padding-inline: 10px;
+  }
+  .wf .wtop .boardTools > :is(.waudience, .wplay) {
+    padding-inline: 9px;
+  }
+  .wf .wtop .boardTools .wi {
+    width: 29px;
+    padding: 0;
+  }
+  .wf .blankChoices {
+    gap: 11px;
+  }
+  .wf .blankChoices .entryTile {
+    padding: 18px 14px 19px;
+  }
+  .wf .entryTile small {
+    font-size: 12px;
+  }
+}
+@container workspace (max-width:760px) {
+  .wf .wtop {
+    display: flex;
+    padding: 0 11px;
+    gap: 8px;
+  }
+  .wf .wtop .boardTools {
+    margin-left: auto;
+  }
+  .wf .wtop .workspaceTabs button {
+    padding-inline: 9px;
+  }
+  .wf .wtop .workspaceTabs button svg,
+  .wf .wtop .boardTools .wundo {
+    display: none;
+  }
+  .wf .wtop .boardTools .wplay {
+    width: 28px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .wf .wtop .boardTools .wplay svg {
+    display: block;
+  }
+  .wf .blankBoard {
+    margin-bottom: 3vh;
+  }
+  .wf .wblankspace .blankChoices .entryTile {
+    padding-inline: 16px;
+  }
+  .wf .entryTile i {
+    top: 18px;
+    right: 12px;
+  }
+  .wf .entryTile small {
+    max-width: 10em;
+  }
+  .wf .wtop .wtitle {
+    max-width: 120px;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 819px) {
+  .wf .wchat {
+    margin: 0;
+    border-radius: 0;
+    width: min(100%, 368px);
+  }
+  .wf .ycRail {
+    flex: 0 0 60px;
+  }
+  .wf .railTabs button {
+    width: 48px;
+  }
+  .wf .canvasLead {
+    left: 76px;
+  }
+}
+@media (max-width: 640px) {
+  .wf {
+    flex-direction: column;
+  }
+  .wf .ycRail {
+    order: 2;
+    z-index: 5;
+    flex: 0 0 56px;
+    padding: 0 12px env(safe-area-inset-bottom);
+    border-top: 1px solid #ffffff12;
+    border-right: none;
+    flex-direction: row;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .wf .railMark {
+    position: static;
+    flex: 0 0 40px;
+  }
+  .wf .railMark img {
+    width: 24px;
+    height: 24px;
+  }
+  .wf .railTabs {
+    flex-direction: row;
+    flex: 1;
+    max-width: 270px;
+    margin: 0 auto;
+    gap: 4px;
+    justify-content: space-evenly;
+  }
+  .wf .railTabs button {
+    width: 60px;
+    min-height: 0;
+    padding: 3px 0;
+    gap: 1px;
+    font-size: 11px;
+    background: none !important;
+  }
+  .wf .railTabs button svg {
+    width: 19px;
+  }
+  .wf .wwork {
+    min-height: 0;
+  }
+  .wf .canvasLead {
+    left: 14px;
+    top: 63px;
+  }
+  .wf .wtop .wnew {
+    display: none;
+  }
+  .wf .wtop .wtitle {
+    max-width: clamp(92px, 34vw, 152px);
+  }
+  .wf .wtop .docTools {
+    gap: 3px;
+    flex-shrink: 1;
+  }
+  .wf .wtop .workspaceTabs {
+    margin: 0;
+  }
+  .wf .wtop .workspaceTabs button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .wf .wtop {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .wf .wtop .boardTools {
+    gap: 3px;
+  }
+  .wf .wtop .boardTools .waudience {
+    font-size: 12px;
+    width: auto;
+    padding-inline: 7px;
+    min-width: 0;
+  }
+  .wf .wtop .boardTools .wexpand {
+    width: 24px;
+  }
+  .ideaPage {
+    padding: 36px 20px;
+  }
+  .ideaHero {
+    margin-bottom: 36px;
+  }
+  .ideaShelf > div {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .wf .ideaEntry .wprimary {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+}
+@container workspace (max-width:590px) {
+  .wf.wblankspace .wempty:not(:empty) {
+    padding: 63px 16px 21px;
+  }
+  .wf .blankBoard {
+    max-width: 395px;
+    margin: 0;
+  }
+  .wf .blankHint {
+    margin-bottom: 24px;
+    font-size: 14px;
+    gap: 10px;
+  }
+  .wf .blankChoices {
+    grid-template-columns: 1fr;
+  }
+  .wf .blankChoices .entryTile {
+    padding: 15px 17px;
+    display: grid;
+    grid-template-columns: 48px 1fr 20px;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .wf .entryTile strong {
+    margin: 0;
+    font-size: 15px;
+  }
+  .wf .entryTile small {
+    max-width: 100%;
+  }
+  .wf .entryTile > svg {
+    grid-row: 1/3;
+    width: 42px;
+  }
+  .wf .entryTile i {
+    grid-column: 3;
+    grid-row: 1/3;
+    position: static;
+  }
+  .wf .blankExamples {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .wf .blankExamples button {
+    padding-inline: 8px;
+  }
+  .wf .nodeForm .forkpair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 370px) {
+  .wf .wtop .docTools .wnew {
+    display: none;
+  }
+  .wf .wtop .wtitle {
+    max-width: 55px;
+  }
+  .wf .wtop .boardTools .wplay {
+    min-width: 22px;
+    width: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf * {
+    transition: none !important;
+  }
+}
+.wf .uboard .edgeName {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: block;
+  max-width: 83px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 12px;
+  padding: 4px 9px;
+  line-height: 1.4;
+  background: #292320;
+  color: #ffbd88;
+  border: 1px solid #754e31;
+  border-radius: 20px;
+}
+.wf .uboard .edgeName:hover {
+  background: #50341f;
+  color: #fff2e2;
+}
+@container workspace (max-width:715px) {
+  .wf.listStory .uboard .edgeName {
+    display: none;
+  }
+}
+.storySheet .flowPair.short label[hidden] {
+  display: none !important;
+}
+.storySheet .flowPair.short:has(> label[hidden]) {
+  grid-template-columns: 1fr;
+}
+.wf .canvasLead {
+  position: absolute;
+  top: 13px;
+  left: 18px;
+}
+.wf .blankBoard {
+  position: static;
+}
+.wf .blankBoard:before,
+.wf .blankBoard:after {
+  inset: calc(50% - 360px) max(0px, calc(50% - 370px)) auto;
+  height: 610px;
+}
+.wf .blankBoard:before {
+  filter: none;
+  opacity: 0.075;
+}
+.wf .blankBoard:after {
+  mask-size:
+    100% 100%,
+    20px 20px;
+}
+.wf .wblankspace .warea,
+.wf.wblankspace .warea {
+  background-size: 20px 20px;
+}
+.wf .wempty {
+  isolation: isolate;
+}
+@container workspace (max-width:590px) {
+  .wf .blankBoard:before,
+  .wf .blankBoard:after {
+    inset: 0;
+    height: auto;
+  }
+}
+.wf.composingStory .wcompose:focus-within {
+  border-color: #79e0c8;
+  box-shadow:
+    0 0 0 3px #79e0c815,
+    0 6px 45px #72e9ca12;
+}
+.wf.composingStory .wcompose:focus-within:before {
+  content: '生成剧本';
+  display: block;
+  font-size: 13px;
+  color: #99efdb;
+  font-weight: 600;
+  margin: 4px 8px 6px;
+}
+/* Import stays in the same dark work area, including the review step. */
+#dialog:has(> .canvasImport) {
+  color-scheme: dark;
+  color: #edf0f3;
+  background: #1b1d20;
+  border-color: #373a3e;
+  box-shadow: 0 22px 92px #0009;
+}
+#dialog:has(> .canvasImport)::backdrop {
+  background: #06070ac4;
+}
+#dialog .canvasImport {
+  --im-accent: #90e8d3;
+  --im-line: #34373b;
+  --im-muted: #acb2bd;
+  --im-light: #22252a;
+  scrollbar-color: #454a50 transparent;
+}
+#dialog .canvasImport button,
+#dialog .canvasImport label,
+#dialog .canvasImport summary {
+  color: #d4d9e1;
+}
+#dialog .canvasImport :is(input:not([type='file']), textarea, select, .im-plain, .im-switch) {
+  border-color: #363a42;
+  background: #121417;
+  color: #f4f4f6;
+  box-shadow: none;
+}
+#dialog .canvasImport :is(input:not([type='file']), textarea, select):focus {
+  border-color: var(--im-accent);
+  box-shadow: 0 0 0 2px #90e8d316;
+}
+#dialog .canvasImport .im-meta {
+  margin: 0 0 12px;
+}
+#dialog .canvasImport .im-logo {
+  background: #213937;
+}
+#dialog .canvasImport .im-drop {
+  background: #192927;
+  border-color: #497969;
+}
+#dialog
+  .canvasImport
+  :is(.im-drop svg, .im-drop strong, .im-textBtn, .im-rules summary, .im-summary p:first-of-type, code) {
+  color: var(--im-accent);
+}
+#dialog
+  .canvasImport
+  :is(
+    .im-drop small,
+    #imp-size,
+    .im-switch button,
+    .im-expand small,
+    #imp-list .im-chapter,
+    #imp-detail .im-context,
+    .im-branch p span:first-child,
+    .im-branch .im-sub
+  ) {
+  color: var(--im-muted);
+}
+#dialog
+  .canvasImport
+  :is(
+    button:not(:disabled):hover,
+    .im-switch button[aria-pressed='true'],
+    #imp-list [aria-current='true'],
+    label.im-expand:has(input:checked),
+    #imp-destination
+  ) {
+  color: #a8f1db;
+  border-color: #33544b;
+  background: #233b35;
+}
+#dialog .canvasImport #imp-detail .im-quote,
+#dialog .canvasImport .im-branch p,
+#dialog .canvasImport .im-code {
+  color: #d6dce4;
+}
+#dialog .canvasImport .im-switch button[aria-pressed='true']:hover {
+  background: #2d524a;
+  color: #aff0de;
+}
+#dialog .importer.canvasImport button.im-go {
+  background: var(--im-accent);
+  border-color: transparent;
+  color: #0d211c;
+  font-weight: 600;
+}
+#dialog .importer.canvasImport button.im-go:not(:disabled):hover {
+  background: #b7f5e6;
+  color: #09221d;
+}
+#dialog .canvasImport :is(.im-warnings, .im-warnings p, .im-warnings summary) {
+  background: #382c22;
+  color: #ffcf99;
+}
+#dialog .canvasImport :is(#imp-error, #imp-size.im-overflow) {
+  color: #ffb7ad;
+  background: #402625;
+}
+#dialog .canvasImport.im-drag .im-drop {
+  background: #234139;
+}
+@media (max-width: 500px) {
+  #dialog .canvasImport .im-meta label {
+    grid-column: 1/-1;
+  }
+}
